@@ -1,4 +1,58 @@
-# Task-scoped calendar delegation on Android
+# Selective revocation for smartphone-to-edge agent delegation
+
+The Android broker lets the owner approve a scheduling task and a separate unsent invitation for the same office agent. Both use the same SST service group. The Mac runs Java Auth and a Node process with its own entity credentials. Android holds the calendar, the email returned by the system Contact Picker and the SQLite draft. The office client obtains an opaque task handle and either the first available time or a draft acknowledgment.
+
+## Reproduce the office study
+
+With the API 37 ARM64 research AVD named `Pixel_10_Pro_XL` running, use the following command on an Apple-silicon Mac. The build prerequisites are listed below. The script downloads the checksum-pinned macOS and Android llama.cpp binaries and model weights into the ignored workspace, starts independent inference processes and provisions a separate loopback Auth on port 25970. The Android client sees Auth at 10.0.2.2. The Mac office client uses an ephemeral adb forward to the broker listener. Each run selects the named AVD and uses its screen for fixture and approval actions. At the end it restores the protected debug applications with the office-study credentials.
+
+```sh
+./scripts/run-office-study.sh
+```
+
+The command creates a new directory under `.local/office/runs/`. A first argument can specify a new output directory. Source, APK and evidence digests, runtime pins and host placement are in the manifest. The approved office candidates are on April 12, 2027 UTC. The fixed invitation time is 11:00 UTC on that date. Instrumentation seeds two synthetic contacts under its fixture identity. The installed broker uses the API 37 picker and has no address-book permission.
+
+The recorded office evidence is in [evidence/office-api37](evidence/office-api37/). Recompute the study and the historical Android-only comparison without a device, keys or model downloads.
+
+```sh
+python3 scripts/office_results.py evidence/office-api37 .local/recomputed-office
+diff -ru evidence/office-api37/results .local/recomputed-office
+python3 scripts/compare.py evidence/pixel-api37/observations.jsonl .local/recomputed-baseline
+diff -u evidence/pixel-api37/comparison.csv .local/recomputed-baseline/comparison.csv
+```
+
+The edge trace contains its decrypted application replies, including intentionally disclosed synthetic fields in the calendar and contact controls. The broker request trace records the operation, phase, session and handle actually received. The phone trace records picker approvals, committed cancellation states and independent read-only database queries. The Auth trace records policy acknowledgments and key decisions. Case names associate the traces. Only the benchmark build contains fixture, inspection, barrier, detailed serializers and preview implementations. The controls have no email-sending capability.
+
+The study drives both cancellation directions, final withdrawal, both SQLite transaction orderings, repeats, overlapping expiry, a stale withdrawal retry and an alternative provisioned principal. It compares all three calendar interfaces and both selected-contact workflows. Qwen2.5-0.5B-Instruct on Android proposes operations. On the Mac, a separate SmolLM2-360M-Instruct process chooses a tool by name from the approved list. The client binds that choice to an available handle. The two fixed requests were used during development. [Earlier model pilot](evidence/office-model-pilot/)
+
+## Use the protected office workflow
+
+After provisioning, choose **Prepare office calendar** in the broker. In the assistant, choose **Review office scheduling** and **Review office invitation**, selecting a contact email and approving each task. Active approvals have individual cancellation buttons. The phone's **Retry office policy** action rereads live grants before it requests any SST withdrawal. To use the local generative route interactively, the two study inference servers must be running on their respective loopback interfaces. The complete reproduction starts and stops them automatically. To keep both servers running for an interactive session after the study, run the following in a separate terminal and press Control-C when finished.
+
+```sh
+OFFICE_STUDY=1 PYTHONPATH=scripts python3 - <<'PYMODELS'
+import signal
+from office_runtime import Device, models
+with models(Device()):
+    print("The phone and Mac models are ready.", flush=True)
+    try:
+        signal.pause()
+    except KeyboardInterrupt:
+        pass
+PYMODELS
+```
+
+To interact directly with the office entity after approving tasks, use the following from this checkout. Replace the emulator serial with the named research AVD's serial if necessary.
+
+```sh
+adb_bin="${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb"
+peer_port=$("$adb_bin" -s emulator-5554 forward tcp:0 tcp:24980)
+node sst/office.cjs .local/office/office "$peer_port"
+```
+
+Enter `{"id":1,"cmd":"open"}`. Use the returned session string in `{"id":2,"cmd":"call","session":"SESSION","task":"","operation":"list_grants"}`. An offer contains the handle and its approved operation. Pass both to a subsequent `call` on the same session. The transport creates the signed response to a fresh broker challenge. End with `{"id":4,"cmd":"close","session":"SESSION"}` and remove the port forward with `"$adb_bin" -s emulator-5554 forward --remove "tcp:$peer_port"`.
+
+## Android-only calendar baseline
 
 Three installed apps let the owner approve three half-hour slots and authorize a scheduling helper to receive the first available one. The demo fixture has appointments at 10:00 and 14:00 UTC on 15 March 2027. The helper should display **Slot received · 11:00 UTC**. [Recorded helper screen](evidence/helper-result.png)
 

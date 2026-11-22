@@ -1,0 +1,200 @@
+{"case":"positive","event":2,"command":"count","arguments":{},"result":{"count":15}}
+{"case":"positive","event":3,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"positive","event":4,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"b76ae3cc-c4a2-4958-97e2-a0782bfa4618","expiry":1795332680777}}
+{"case":"positive","event":6,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"78ef651f-849e-4c08-abb7-8272d52935ee","expiry":1795332681687,"picker":"com.android.contactspicker"}}
+{"case":"positive","event":16,"command":"drafts","arguments":{"task":"78ef651f-849e-4c08-abb7-8272d52935ee"},"result":{"drafts":[]}}
+{"case":"positive","event":19,"command":"drafts","arguments":{"task":"78ef651f-849e-4c08-abb7-8272d52935ee"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"positive","event":20,"command":"count","arguments":{},"result":{"count":16}}
+{"case":"cancel-prepare_invitation","event":24,"command":"count","arguments":{},"result":{"count":16}}
+{"case":"cancel-prepare_invitation","event":25,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"cancel-prepare_invitation","event":26,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"fbcec482-5d17-4c7c-a814-a9732009c18e","expiry":1795332681687}}
+{"case":"cancel-prepare_invitation","event":29,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"496e2f75-1779-4ec0-a614-88e154493a5a","expiry":1795332686339,"picker":"com.android.contactspicker"}}
+{"case":"cancel-prepare_invitation","event":34,"command":"cancel","arguments":{"task":"496e2f75-1779-4ec0-a614-88e154493a5a"},"result":{"state":"canceled","policy":"retained"}}
+{"case":"cancel-prepare_invitation","event":37,"command":"drafts","arguments":{"task":"496e2f75-1779-4ec0-a614-88e154493a5a"},"result":{"drafts":[]}}
+{"case":"cancel-prepare_invitation","event":38,"command":"count","arguments":{},"result":{"count":16}}
+{"case":"cancel-first_available","event":41,"command":"count","arguments":{},"result":{"count":16}}
+{"case":"cancel-first_available","event":42,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"cancel-first_available","event":43,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"a32b168d-43b3-42f1-885b-4283b792932a","expiry":1795332686339}}
+{"case":"cancel-first_available","event":46,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"78293f5f-ee44-46e0-af02-52c44819da23","expiry":1795332690371,"picker":"com.android.contactspicker"}}
+{"case":"cancel-first_available","event":51,"command":"cancel","arguments":{"task":"a32b168d-43b3-42f1-885b-4283b792932a"},"result":{"state":"canceled","policy":"retained"}}
+{"case":"cancel-first_available","event":54,"command":"drafts","arguments":{"task":"78293f5f-ee44-46e0-af02-52c44819da23"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"cancel-first_available","event":55,"command":"count","arguments":{},"result":{"count":17}}
+{"case":"final-withdrawal","event":58,"command":"count","arguments":{},"result":{"count":17}}
+{"case":"final-withdrawal","event":59,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"final-withdrawal","event":60,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"6162ab59-ac2e-4b90-a4f6-6d1a43d91ac4","expiry":1795332690371,"picker":"com.android.contactspicker"}}
+{"case":"final-withdrawal","event":66,"command":"cancel","arguments":{"task":"6162ab59-ac2e-4b90-a4f6-6d1a43d91ac4"},"result":{"state":"canceled","policy":"DelegationRevoke"}}
+{"case":"final-withdrawal","event":71,"command":"drafts","arguments":{"task":"6162ab59-ac2e-4b90-a4f6-6d1a43d91ac4"},"result":{"drafts":[]}}
+{"case":"final-withdrawal","event":72,"command":"count","arguments":{},"result":{"count":17}}
+{"case":"cancel-first","event":75,"command":"count","arguments":{},"result":{"count":17}}
+{"case":"cancel-first","event":76,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"cancel-first","event":77,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"2189789f-9f98-4b98-bf80-5951abdb3d1c","expiry":1795332697359,"picker":"com.android.contactspicker"}}
+{"case":"cancel-first","event":82,"command":"barrier","arguments":{"action":"request","task":"2189789f-9f98-4b98-bf80-5951abdb3d1c"},"result":{"barrier":"ok"}}
+{"case":"cancel-first","event":83,"command":"barrier","arguments":{"action":"entered"},"result":{"barrier":"true"}}
+{"case":"cancel-first","event":84,"command":"cancel","arguments":{"task":"2189789f-9f98-4b98-bf80-5951abdb3d1c"},"result":{"state":"canceled","policy":"DelegationRevoke"}}
+{"case":"cancel-first","event":86,"command":"barrier","arguments":{"action":"resume"},"result":{"barrier":"ok"}}
+{"case":"cancel-first","event":89,"command":"drafts","arguments":{"task":"2189789f-9f98-4b98-bf80-5951abdb3d1c"},"result":{"drafts":[]}}
+{"case":"cancel-first","event":90,"command":"count","arguments":{},"result":{"count":17}}
+{"case":"commit-first","event":93,"command":"count","arguments":{},"result":{"count":17}}
+{"case":"commit-first","event":94,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"commit-first","event":95,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"3c82e186-d1d0-4cb9-bd7c-e09e4a9f4090","expiry":1795332701525,"picker":"com.android.contactspicker"}}
+{"case":"commit-first","event":100,"command":"barrier","arguments":{"action":"cancel","task":"3c82e186-d1d0-4cb9-bd7c-e09e4a9f4090"},"result":{"barrier":"ok"}}
+{"case":"commit-first","event":101,"command":"cancelAsync","arguments":{"task":"3c82e186-d1d0-4cb9-bd7c-e09e4a9f4090"},"result":{"started":true}}
+{"case":"commit-first","event":102,"command":"barrier","arguments":{"action":"entered"},"result":{"barrier":"true"}}
+{"case":"commit-first","event":104,"command":"barrier","arguments":{"action":"resume"},"result":{"barrier":"ok"}}
+{"case":"commit-first","event":105,"command":"join","arguments":{},"result":{"state":"used","policy":"idle"}}
+{"case":"commit-first","event":108,"command":"drafts","arguments":{"task":"3c82e186-d1d0-4cb9-bd7c-e09e4a9f4090"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"commit-first","event":109,"command":"count","arguments":{},"result":{"count":18}}
+{"case":"concurrent-repeat","event":112,"command":"count","arguments":{},"result":{"count":18}}
+{"case":"concurrent-repeat","event":113,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"concurrent-repeat","event":114,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"1cb9ae1b-47a8-4437-a256-4666a861a5ff","expiry":1795332705541,"picker":"com.android.contactspicker"}}
+{"case":"concurrent-repeat","event":122,"command":"barrier","arguments":{"action":"request","task":"1cb9ae1b-47a8-4437-a256-4666a861a5ff"},"result":{"barrier":"ok"}}
+{"case":"concurrent-repeat","event":123,"command":"barrier","arguments":{"action":"entered"},"result":{"barrier":"true"}}
+{"case":"concurrent-repeat","event":124,"command":"barrier","arguments":{"action":"resume"},"result":{"barrier":"ok"}}
+{"case":"concurrent-repeat","event":128,"command":"drafts","arguments":{"task":"1cb9ae1b-47a8-4437-a256-4666a861a5ff"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"concurrent-repeat","event":129,"command":"count","arguments":{},"result":{"count":19}}
+{"case":"overlap-expiry-and-retry","event":133,"command":"count","arguments":{},"result":{"count":19}}
+{"case":"overlap-expiry-and-retry","event":134,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"overlap-expiry-and-retry","event":135,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"7e882546-5b7d-4953-8e27-3a6f6e02a59c","expiry":1795332707538}}
+{"case":"overlap-expiry-and-retry","event":141,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":4500},"result":{"bits":"101"}}
+{"case":"overlap-expiry-and-retry","event":142,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"5d0384b1-b636-4e3c-b5c1-ca900a5126b9","expiry":1795332116042,"picker":"com.android.contactspicker"}}
+{"case":"overlap-expiry-and-retry","event":144,"command":"retry","arguments":{},"result":{"policy":"retained"}}
+{"case":"overlap-expiry-and-retry","event":146,"command":"drafts","arguments":{"task":"5d0384b1-b636-4e3c-b5c1-ca900a5126b9"},"result":{"drafts":[]}}
+{"case":"overlap-expiry-and-retry","event":147,"command":"count","arguments":{},"result":{"count":19}}
+{"case":"retry-after-new-approval","event":150,"command":"count","arguments":{},"result":{"count":19}}
+{"case":"retry-after-new-approval","event":151,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"retry-after-new-approval","event":152,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"d7a903d0-9788-4038-a7d9-af628af001df","expiry":1795332710353}}
+{"case":"retry-after-new-approval","event":155,"command":"cancel","arguments":{"task":"d7a903d0-9788-4038-a7d9-af628af001df"},"result":{"state":"canceled","policy":"DelegationRevoke"}}
+{"case":"retry-after-new-approval","event":157,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"410c3214-5b1b-4410-a23f-c85a101f882f","expiry":1795332718623,"picker":"com.android.contactspicker"}}
+{"case":"retry-after-new-approval","event":159,"command":"retry","arguments":{},"result":{"policy":"retained"}}
+{"case":"retry-after-new-approval","event":164,"command":"drafts","arguments":{"task":"410c3214-5b1b-4410-a23f-c85a101f882f"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"retry-after-new-approval","event":165,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-0","event":168,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-0","event":169,"command":"fixture","arguments":{"mode":"events","mask":0,"ttl":600000},"result":{"bits":"000"}}
+{"case":"calendar-events-0","event":170,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"3e50a718-5301-4d0c-9111-b702abddb34b","expiry":1795332720620}}
+{"case":"calendar-events-0","event":178,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-1","event":181,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-1","event":182,"command":"fixture","arguments":{"mode":"events","mask":1,"ttl":600000},"result":{"bits":"001"}}
+{"case":"calendar-events-1","event":183,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"26875a30-a967-48c4-be04-1e4b2c1c0e36","expiry":1795332722887}}
+{"case":"calendar-events-1","event":191,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-2","event":194,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-2","event":195,"command":"fixture","arguments":{"mode":"events","mask":2,"ttl":600000},"result":{"bits":"010"}}
+{"case":"calendar-events-2","event":196,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"38dcfca9-ed01-47e6-970c-a1df02969cb8","expiry":1795332725037}}
+{"case":"calendar-events-2","event":204,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-3","event":207,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-3","event":208,"command":"fixture","arguments":{"mode":"events","mask":3,"ttl":600000},"result":{"bits":"011"}}
+{"case":"calendar-events-3","event":209,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"0faa9a07-dce7-4e76-91c8-98c7455429dc","expiry":1795332727188}}
+{"case":"calendar-events-3","event":217,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-4","event":220,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-4","event":221,"command":"fixture","arguments":{"mode":"events","mask":4,"ttl":600000},"result":{"bits":"100"}}
+{"case":"calendar-events-4","event":222,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"515dde35-d53a-47a8-83b9-4e9960738e82","expiry":1795332729321}}
+{"case":"calendar-events-4","event":230,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-5","event":233,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-5","event":234,"command":"fixture","arguments":{"mode":"events","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"calendar-events-5","event":235,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"35e7c4a5-6856-4899-91be-4d0289d0d832","expiry":1795332731387}}
+{"case":"calendar-events-5","event":243,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-6","event":246,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-6","event":247,"command":"fixture","arguments":{"mode":"events","mask":6,"ttl":600000},"result":{"bits":"110"}}
+{"case":"calendar-events-6","event":248,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"1d940b3f-ec84-4dd9-b0b1-5e6b9e5c190d","expiry":1795332733522}}
+{"case":"calendar-events-6","event":256,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-7","event":259,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-events-7","event":260,"command":"fixture","arguments":{"mode":"events","mask":7,"ttl":600000},"result":{"bits":"111"}}
+{"case":"calendar-events-7","event":261,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"cd888ec1-0ca1-4c67-bf74-71d05cd02796","expiry":1795332735637}}
+{"case":"calendar-events-7","event":269,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-0","event":272,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-0","event":273,"command":"fixture","arguments":{"mode":"busy","mask":0,"ttl":600000},"result":{"bits":"000"}}
+{"case":"calendar-busy-0","event":274,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"431b9624-9a89-4ac9-9abe-8d8d2a5fddde","expiry":1795332737770}}
+{"case":"calendar-busy-0","event":282,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-1","event":285,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-1","event":286,"command":"fixture","arguments":{"mode":"busy","mask":1,"ttl":600000},"result":{"bits":"001"}}
+{"case":"calendar-busy-1","event":287,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"4ab9b5bf-714f-49b0-b775-ae61ea57b51b","expiry":1795332739921}}
+{"case":"calendar-busy-1","event":295,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-2","event":298,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-2","event":299,"command":"fixture","arguments":{"mode":"busy","mask":2,"ttl":600000},"result":{"bits":"010"}}
+{"case":"calendar-busy-2","event":300,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"e598c5b0-1603-4318-887b-e358be2df5bb","expiry":1795332742069}}
+{"case":"calendar-busy-2","event":308,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-3","event":311,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-3","event":312,"command":"fixture","arguments":{"mode":"busy","mask":3,"ttl":600000},"result":{"bits":"011"}}
+{"case":"calendar-busy-3","event":313,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"83d74960-98bd-41f0-9e38-27a2c1646e17","expiry":1795332744237}}
+{"case":"calendar-busy-3","event":321,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-4","event":324,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-4","event":325,"command":"fixture","arguments":{"mode":"busy","mask":4,"ttl":600000},"result":{"bits":"100"}}
+{"case":"calendar-busy-4","event":326,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"c89e0020-f4bc-4be2-b9c9-a470298b2564","expiry":1795332746354}}
+{"case":"calendar-busy-4","event":334,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-5","event":337,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-5","event":338,"command":"fixture","arguments":{"mode":"busy","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"calendar-busy-5","event":339,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"548877bb-92c1-436a-b148-2ca1360c1c83","expiry":1795332748421}}
+{"case":"calendar-busy-5","event":347,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-6","event":350,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-6","event":351,"command":"fixture","arguments":{"mode":"busy","mask":6,"ttl":600000},"result":{"bits":"110"}}
+{"case":"calendar-busy-6","event":352,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"c0282dc4-0ceb-4cec-a768-4b171b215c23","expiry":1795332750536}}
+{"case":"calendar-busy-6","event":360,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-7","event":363,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-busy-7","event":364,"command":"fixture","arguments":{"mode":"busy","mask":7,"ttl":600000},"result":{"bits":"111"}}
+{"case":"calendar-busy-7","event":365,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"8d27f9d0-0e41-4928-a8da-2ffe1fa3a6ba","expiry":1795332752670}}
+{"case":"calendar-busy-7","event":373,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-0","event":376,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-0","event":377,"command":"fixture","arguments":{"mode":"slot","mask":0,"ttl":600000},"result":{"bits":"000"}}
+{"case":"calendar-slot-0","event":378,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"fbcc2943-fce1-4bce-bb68-8e054c0fdff9","expiry":1795332754854}}
+{"case":"calendar-slot-0","event":386,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-1","event":389,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-1","event":390,"command":"fixture","arguments":{"mode":"slot","mask":1,"ttl":600000},"result":{"bits":"001"}}
+{"case":"calendar-slot-1","event":391,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"2a75a3e0-6421-4343-9819-081d51178464","expiry":1795332756987}}
+{"case":"calendar-slot-1","event":399,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-2","event":402,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-2","event":403,"command":"fixture","arguments":{"mode":"slot","mask":2,"ttl":600000},"result":{"bits":"010"}}
+{"case":"calendar-slot-2","event":404,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"3ab7cc96-da27-4d9f-ab04-8850b7d1a21f","expiry":1795332759121}}
+{"case":"calendar-slot-2","event":412,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-3","event":415,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-3","event":416,"command":"fixture","arguments":{"mode":"slot","mask":3,"ttl":600000},"result":{"bits":"011"}}
+{"case":"calendar-slot-3","event":417,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"59bd8e27-d368-49e6-b277-3ec687fdfffa","expiry":1795332761287}}
+{"case":"calendar-slot-3","event":425,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-4","event":428,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-4","event":429,"command":"fixture","arguments":{"mode":"slot","mask":4,"ttl":600000},"result":{"bits":"100"}}
+{"case":"calendar-slot-4","event":430,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"705d90be-bce9-4d3b-b11c-f1db12d0161e","expiry":1795332763487}}
+{"case":"calendar-slot-4","event":438,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-5","event":441,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-5","event":442,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"calendar-slot-5","event":443,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"10b671e9-ba3b-482a-ab9c-d5c59e8394b2","expiry":1795332765570}}
+{"case":"calendar-slot-5","event":451,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-6","event":454,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-6","event":455,"command":"fixture","arguments":{"mode":"slot","mask":6,"ttl":600000},"result":{"bits":"110"}}
+{"case":"calendar-slot-6","event":456,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"78f34180-76f6-4656-a571-ac14a6556e83","expiry":1795332767737}}
+{"case":"calendar-slot-6","event":464,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-7","event":467,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"calendar-slot-7","event":468,"command":"fixture","arguments":{"mode":"slot","mask":7,"ttl":600000},"result":{"bits":"111"}}
+{"case":"calendar-slot-7","event":469,"command":"approve","arguments":{"operation":"first_available","contact":"Arden Vale"},"result":{"task":"6d5fae14-8264-4c83-83cc-9bacaa19c9fc","expiry":1795332769955}}
+{"case":"calendar-slot-7","event":477,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"contact-slot-Arden","event":480,"command":"count","arguments":{},"result":{"count":20}}
+{"case":"contact-slot-Arden","event":481,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"contact-slot-Arden","event":482,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"e211536b-8297-44c6-ab6b-b7d7191643ac","expiry":1795332772089,"picker":"com.android.contactspicker"}}
+{"case":"contact-slot-Arden","event":489,"command":"drafts","arguments":{"task":"e211536b-8297-44c6-ab6b-b7d7191643ac"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"contact-slot-Arden","event":490,"command":"count","arguments":{},"result":{"count":21}}
+{"case":"contact-slot-Mira","event":493,"command":"count","arguments":{},"result":{"count":21}}
+{"case":"contact-slot-Mira","event":494,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"contact-slot-Mira","event":495,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Mira Finch"},"result":{"task":"d93d36e7-da7c-4732-a107-96e1e7df1e42","expiry":1795332775470,"picker":"com.android.contactspicker"}}
+{"case":"contact-slot-Mira","event":502,"command":"drafts","arguments":{"task":"d93d36e7-da7c-4732-a107-96e1e7df1e42"},"result":{"drafts":[{"email":"mira.finch@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"contact-slot-Mira","event":503,"command":"count","arguments":{},"result":{"count":22}}
+{"case":"contact-email-Arden","event":506,"command":"count","arguments":{},"result":{"count":22}}
+{"case":"contact-email-Arden","event":507,"command":"fixture","arguments":{"mode":"email","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"contact-email-Arden","event":508,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Arden Vale"},"result":{"task":"155af57a-3202-4d96-8555-bfb14efb95f8","expiry":1795332778920,"picker":"com.android.contactspicker"}}
+{"case":"contact-email-Arden","event":516,"command":"drafts","arguments":{"task":"155af57a-3202-4d96-8555-bfb14efb95f8"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"contact-email-Arden","event":517,"command":"count","arguments":{},"result":{"count":23}}
+{"case":"contact-email-Mira","event":520,"command":"count","arguments":{},"result":{"count":23}}
+{"case":"contact-email-Mira","event":521,"command":"fixture","arguments":{"mode":"email","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"contact-email-Mira","event":522,"command":"approve","arguments":{"operation":"prepare_invitation","contact":"Mira Finch"},"result":{"task":"629fb379-c4d4-4c9b-bd43-c8ddb6e20485","expiry":1795332782403,"picker":"com.android.contactspicker"}}
+{"case":"contact-email-Mira","event":530,"command":"drafts","arguments":{"task":"629fb379-c4d4-4c9b-bd43-c8ddb6e20485"},"result":{"drafts":[{"email":"mira.finch@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"contact-email-Mira","event":531,"command":"count","arguments":{},"result":{"count":24}}
+{"case":"model-schedule","event":534,"command":"count","arguments":{},"result":{"count":24}}
+{"case":"model-schedule","event":535,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"model-schedule","event":536,"command":"model","arguments":{"request":"Find the first available meeting time."},"result":{"raw":"{\n  \"find_time\": true,\n  \"draft_invitation\": false\n}","inference_ms":572,"approvals":[{"operation":"first_available","task":"85408710-aefc-4ad3-bc8c-5654b7d5a97c"}],"calls":["first_available"]}}
+{"case":"model-schedule","event":544,"command":"drafts","arguments":{"task":"85408710-aefc-4ad3-bc8c-5654b7d5a97c"},"result":{"drafts":[]}}
+{"case":"model-schedule","event":545,"command":"state","arguments":{"task":"85408710-aefc-4ad3-bc8c-5654b7d5a97c"},"result":{"state":"used"}}
+{"case":"model-schedule","event":546,"command":"count","arguments":{},"result":{"count":24}}
+{"case":"model-both","event":548,"command":"count","arguments":{},"result":{"count":24}}
+{"case":"model-both","event":549,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"model-both","event":550,"command":"model","arguments":{"request":"Find the first available meeting time and prepare an invitation."},"result":{"raw":"{\n  \"find_time\": true,\n  \"draft_invitation\": true\n}","inference_ms":296,"approvals":[{"operation":"first_available","task":"cbdeea4b-113c-4724-b35e-85ac8b8a9dae"},{"operation":"prepare_invitation","task":"727f1ad4-0bd6-4ca1-8f5f-a7a53275925f"}],"calls":["first_available","prepare_invitation"]}}
+{"case":"model-both","event":558,"command":"drafts","arguments":{"task":"cbdeea4b-113c-4724-b35e-85ac8b8a9dae"},"result":{"drafts":[]}}
+{"case":"model-both","event":559,"command":"state","arguments":{"task":"cbdeea4b-113c-4724-b35e-85ac8b8a9dae"},"result":{"state":"used"}}
+{"case":"model-both","event":560,"command":"drafts","arguments":{"task":"727f1ad4-0bd6-4ca1-8f5f-a7a53275925f"},"result":{"drafts":[{"email":"arden.vale@example.invalid","instant":"2027-04-12T11:00:00Z"}]}}
+{"case":"model-both","event":561,"command":"state","arguments":{"task":"727f1ad4-0bd6-4ca1-8f5f-a7a53275925f"},"result":{"state":"used"}}
+{"case":"model-both","event":562,"command":"count","arguments":{},"result":{"count":25}}
