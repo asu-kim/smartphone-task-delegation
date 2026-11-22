@@ -1,6 +1,6 @@
 # Task-scoped calendar delegation on Android
 
-Three installed apps let the owner approve three half-hour slots and authorize a scheduling helper to receive the first available one. The demo fixture has appointments at 10:00 and 14:00 UTC on 15 March 2027. The helper should display **Slot received · 11:00 UTC**.
+Three installed apps let the owner approve three half-hour slots and authorize a scheduling helper to receive the first available one. The demo fixture has appointments at 10:00 and 14:00 UTC on 15 March 2027. The helper should display **Slot received · 11:00 UTC**. [Recorded helper screen](evidence/helper-result.png)
 
 ## Run the demo in Android Studio
 
