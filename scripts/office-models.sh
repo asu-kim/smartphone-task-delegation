@@ -6,11 +6,10 @@ dir=.local/office/models
 mkdir -p "$dir"
 fetch() {
     local url=$1 name=$2 digest=$3
-    if [[ ! -f "$dir/$name" ]]; then
-        curl --fail --location --retry 2 --silent --show-error "$url" -o "$dir/$name.part"
-        mv "$dir/$name.part" "$dir/$name"
-    fi
-    echo "$digest  $dir/$name" | shasum -a 256 -c -
+    if [[ -f "$dir/$name" ]] && echo "$digest  $dir/$name" | shasum -a 256 -c -; then return; fi
+    curl --fail --location --retry 2 --silent --show-error "$url" -o "$dir/$name.part"
+    echo "$digest  $dir/$name.part" | shasum -a 256 -c -
+    mv "$dir/$name.part" "$dir/$name"
 }
 release=https://github.com/ggml-org/llama.cpp/releases/download/b12617
 for platform in android macos; do

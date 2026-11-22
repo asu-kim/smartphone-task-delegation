@@ -49,6 +49,11 @@ def analyze(folder,out):
                     sent[(r["peer"],a["session"],call["task"],call["operation"],"commit")]+=1
     arrived=collections.Counter((r["entity"].split(".")[-1],r["session"],r["task"],r["operation"],r["phase"]) for r in broker)
     assert sent==arrived,(sent-arrived,arrived-sent)
+    expected_keys=collections.Counter(("cal."+r["peer"],"issued" if "session" in r["result"] else "denied") for r in edge if r["command"]=="open")
+    actual_keys=collections.Counter((r["peer"],r["decision"]) for r in auth if r["request"]=="fresh key")
+    assert expected_keys==actual_keys
+    assert sum(count for (_,decision),count in expected_keys.items() if decision=="issued")==sum(r["request"]=="key lookup" and r["decision"]=="issued" and r["peer"]=="cal.broker" for r in auth)
+
     assert replies("positive")==[denial("recipient"),denial("operation"),slot,ACK] and effects("positive")==1
     def check_siblings(case,expected):
         calls=[r for r in select(edge,case,"call") if r["arguments"]["operation"]!="list_grants"]
@@ -115,9 +120,9 @@ def analyze(folder,out):
         timings[label]=dict(n=len(values),median_ms=round(statistics.median(values),2),min_ms=round(min(values),2),max_ms=round(max(values),2))
     for op in [SCHEDULE,DRAFT]:
         warm=[r["result"]["elapsed_ms"] for r in edge if r["command"]=="call" and r["arguments"]["operation"]==op and
-              r["arguments"].get("phase","commit")=="commit" and r["case"] in (["calendar-slot-"+str(n) for n in range(8)] if op==SCHEDULE else ["positive","cancel-first_available","contact-slot-Arden","contact-slot-Mira"])]
+              r["peer"]=="office" and "denied" not in json.loads(r["result"]["wire"]) and r["arguments"].get("phase","commit")=="commit" and r["case"] in (["calendar-slot-"+str(n) for n in range(8)] if op==SCHEDULE else ["positive","cancel-first_available","contact-slot-Arden","contact-slot-Mira"])]
         times(op,warm)
-    fresh=[r["result"] for r in edge if r["command"]=="open" and "session" in r["result"]]
+    fresh=[r["result"] for r in edge if r["command"]=="open" and r["peer"]=="office" and "session" in r["result"]]
     times("fresh_key",[r["key_ms"] for r in fresh]); times("handshake",[r["handshake_ms"] for r in fresh])
     times("phone_inference",[r["phone_ms"] for r in model_runs])
     times("edge_inference",[v for r in model_runs for v in r["edge_ms"]])
@@ -130,7 +135,7 @@ def analyze(folder,out):
         ("Draft commits first","draft ack; retry used","1"),
         ("Concurrent requests","draft ack and used","1"),
         ("Other principal","recipient denied","0$^a$"),
-        ("Email / ack only",f"{control['email']['distinguished']}/1 vs. {control['slot']['distinguished']}/1 pairs differ","2 / 2"),
+        ("Email / ack only",f"{control['email']['distinguished']}/1 vs. {control['slot']['distinguished']}/1 pairs differ","2 each"),
     ]
     # Use short printable labels for the two-column paper.
     table=[(a,b.replace("; ",", "),c) for a,b,c in table]

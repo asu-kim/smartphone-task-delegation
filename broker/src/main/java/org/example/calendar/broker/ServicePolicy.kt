@@ -15,8 +15,11 @@ class ServicePolicy private constructor(private val context: Context) {
         else -> error("Unknown recipient")
     }
     fun status(peer: String) = prefs.getString(peer, "idle")!!
-    @Synchronized fun approve(peer: String, operation: String, deadline: Long, mode: String, email: String?): Pair<String, Long> {
-        val end = deadline(peer,deadline)
+    @Synchronized fun approve(peer: String, operation: String, requestedEnd: Long, mode: String, email: String?): Pair<String, Long> {
+        if (status(peer).endsWith("pending") && tasks.activeUntil(peer)==0L) {
+            reconcile(peer,false)
+        }
+        val end = deadline(peer,requestedEnd)
         val task = tasks.approve(peer,operation,end,mode,email)
         if (peer == "cal.office") settle(peer,(end-System.currentTimeMillis()).coerceAtLeast(1))
         return task to end
@@ -52,11 +55,10 @@ class ServicePolicy private constructor(private val context: Context) {
         if (activate) {
             check(active) { "Approval is no longer active" }
             if (state == "granted" && now < end) return "DelegationGrant"
-            // A lost withdrawal acknowledgment leaves the group state uncertain. Resolve it
-            // before issuing a new grant, or wait for the bounded lease to expire.
-            if (state != "idle" && now < end) {
-                request("DelegationRevoke",group,1)
-                save(peer,"idle",0)
+            // Repeating an ambiguous grant could install a second SST policy. A withdrawal
+            // here could remove authority from a live sibling. Preserve the bounded lease.
+            check(state == "idle" || now >= end + 1000) {
+                "Policy acknowledgment pending. The broker retains the local grants."
             }
             val until = now + 600000
             save(peer,"grant pending",until)

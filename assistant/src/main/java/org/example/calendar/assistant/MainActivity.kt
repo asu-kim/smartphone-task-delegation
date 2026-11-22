@@ -120,6 +120,7 @@ class MainActivity : Screen() {
             val peer=data.getStringExtra("recipient") ?: "cal.helper"
             assistant.remember(id,data.getLongExtra("expiry",0),peer,data.getStringExtra("operation") ?: "first_available")
             if(requestCode==43) {
+                refreshGrants()
                 runAction(policy) {
                     val result=assistant.grant(id)
                     runOnUiThread {

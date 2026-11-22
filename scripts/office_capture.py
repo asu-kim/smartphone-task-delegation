@@ -25,6 +25,7 @@ class Recording:
         self.auth=(LOCAL/"auth.log").open()
         self.auth.seek(0,2)
         self.threads={}
+        self.policies={}
         self.event=0
     def row(self, stream, **fields):
         self.event+=1
@@ -39,6 +40,8 @@ class Recording:
                 target=json.loads(msg.split("Received JSON: ",1)[1])
                 if "group" in target or "keyId" in target:
                     self.threads[thread]={"request":"fresh key" if "group" in target else "key lookup"}
+                elif target.get("privilegeType") in ("DelegationGrant","DelegationRevoke"):
+                    self.policies[thread]={"action":target["privilegeType"],"subject":target["subject"],"target":target["object"]}
             elif msg.startswith("Office study authenticated key requester ") and thread in self.threads:
                 self.threads[thread]["peer"]=msg.split()[-1]
             elif thread in self.threads and (msg=="Office study key response sent" or "InvalidSessionKeyTargetException" in msg or "Unrecognized Purpose" in msg):
@@ -46,7 +49,12 @@ class Recording:
             elif "communicationPolicyStr:" in msg:
                 ack=json.loads(msg.split("communicationPolicyStr:",1)[1])
                 if ack and ack.get("action") in ("DelegationGrant","DelegationRevoke"):
-                    self.row("auth",request="policy",peer="cal.assistant",subject="Office",target="Schedule",decision=ack["action"])
+                    requested=self.policies.pop(thread)
+                    assert ack["action"]==requested["action"]
+                    if ack["action"]=="DelegationGrant":
+                        actual=ack["newCommunicationPolicy"]
+                        assert (requested["subject"],requested["target"])==(actual["RequestingGroup"],actual["Target"])
+                    self.row("auth",request="policy",subject=requested["subject"],target=requested["target"],decision=ack["action"])
 
 class Study:
     def __init__(self,rec,phone,office,visitor):
