@@ -2,6 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'org.example.calendar.assistant'
     compileSdk = 37
+    buildToolsVersion = '36.0.0'
     defaultConfig {
         applicationId 'org.example.calendar.assistant'
         minSdk = 29
@@ -17,3 +18,7 @@ android {
 }
 dependencies { implementation project(':common') }
 dependencies { implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2' }
+android {
+    testBuildType = 'benchmark'
+    defaultConfig { testInstrumentationRunner 'org.example.calendar.study.StudyRunner' }
+}

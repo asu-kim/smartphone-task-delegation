@@ -7,12 +7,8 @@ import android.database.Cursor
 import android.provider.CalendarContract as C
 import android.provider.CalendarContract.Calendars as Calendars
 import android.provider.CalendarContract.Events as Events
-import org.json.JSONArray
-import org.json.JSONObject
 import java.time.Instant
-import java.util.Base64
 
-data class CalendarView(val busy: List<Boolean>, val rows: JSONArray)
 object Slots {
     val ids = listOf("10:00", "11:00", "14:00")
     val starts = ids.map { Instant.parse("2027-03-15T${it}:00Z").toEpochMilli() }
@@ -57,34 +53,22 @@ class StudyCalendar(context: Context) {
             if (existing == null) checkNotNull(resolver.insert(Events.CONTENT_URI,row))
             else check(resolver.update(ContentUris.withAppendedId(Events.CONTENT_URI, existing),row,null,null)==1)
         }
-        val actual = snapshot(false).busy
+        val actual = scan()
         check(actual == Slots.ids.indices.map { mask and (4 shr it) != 0 }) { "Calendar fixture verification failed" }
         return actual
     }
 
-    fun snapshot(full: Boolean): CalendarView {
+    fun scan(columns: Array<String>? = arrayOf(Events._ID), visit: (Cursor) -> Unit = {}): List<Boolean> {
         val id = checkNotNull(calendarId()) { "Open the broker and seed its synthetic calendar" }
-        val rows = JSONArray()
-        val busy = Slots.starts.map { start ->
-            resolver.query(Events.CONTENT_URI, if (full) null else arrayOf(Events._ID),
+        return Slots.starts.map { start ->
+            resolver.query(Events.CONTENT_URI, columns,
                 "calendar_id=? AND deleted=0 AND availability=? AND dtstart<? AND dtend>?",
                 arrayOf(id.toString(), Events.AVAILABILITY_BUSY.toString(), (start+Slots.HALF_HOUR).toString(),start.toString()),
                 "dtstart ASC, _id ASC")!!.use { cursor ->
                 val found = cursor.count > 0
-                if (full) while (cursor.moveToNext()) {
-                    val row = JSONObject()
-                    cursor.columnNames.forEachIndexed { i, name -> row.put(name, when (cursor.getType(i)) {
-                        Cursor.FIELD_TYPE_NULL -> JSONObject.NULL
-                        Cursor.FIELD_TYPE_INTEGER -> cursor.getLong(i)
-                        Cursor.FIELD_TYPE_FLOAT -> cursor.getDouble(i)
-                        Cursor.FIELD_TYPE_BLOB -> Base64.getEncoder().encodeToString(cursor.getBlob(i))
-                        else -> cursor.getString(i)
-                    }) }
-                    rows.put(row)
-                }
+                while (cursor.moveToNext()) visit(cursor)
                 found
             }
         }
-        return CalendarView(busy, rows)
     }
 }

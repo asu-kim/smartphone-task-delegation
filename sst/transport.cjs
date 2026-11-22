@@ -26,10 +26,10 @@ function fresh(purpose) {
 }
 function privilege(action, seconds) {
     const duration = Math.max(1, Math.min(600, Math.floor(seconds)))+'*sec';
-    const options = sst.getPrivilegeReqOptions(cfg,action,'Helper','Schedule',duration,duration,duration);
+    const options = sst.getPrivilegeReqOptions(cfg,action,'Helper','Schedule',duration,'10*min','2*min');
     return new Promise((ok,fail) => sst.privilegeRequest(options, response => {
         const policy = response.communicationPolicy;
-        if (policy && (policy.action===action || (action==='DelegationGrant' && policy.newPolicy != null))) ok(action);
+        if (policy && policy.action===action) ok(action);
         else fail(Error('Auth did not acknowledge '+action+' '+JSON.stringify(Object.keys(policy||{}))));
     },{onError:e=>fail(Error(String(e))),onPrivilege:()=>{}}));
 }

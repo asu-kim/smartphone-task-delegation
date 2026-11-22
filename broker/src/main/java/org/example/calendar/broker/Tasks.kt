@@ -57,8 +57,7 @@ class Tasks private constructor(private val ctx: Context) : SQLiteOpenHelper(ctx
             if (order.isNotEmpty() && order!=slots) return@transaction denied("order")
             if (row.getString(4)!="approved") return@transaction denied(row.getString(4))
             if (expiry<=System.currentTimeMillis()) return@transaction denied("expired")
-            val view=StudyCalendar(ctx).snapshot(mode=="events")
-            val payload=Interface.payload(mode,Slots.first(view.busy,slots.split(',')),view)
+            val payload=Interface.payload(mode,slots.split(','),StudyCalendar(ctx))
             if (expiry<=System.currentTimeMillis()) return@transaction denied("expired")
             db.execSQL("UPDATE tasks SET state='used' WHERE id=?", arrayOf(task))
             payload

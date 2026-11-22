@@ -2,6 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'org.example.calendar.helper'
     compileSdk = 37
+    buildToolsVersion = '36.0.0'
     defaultConfig {
         applicationId 'org.example.calendar.helper'
         minSdk = 29

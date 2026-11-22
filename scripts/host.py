@@ -83,6 +83,9 @@ def provision():
             run("java", "-jar", "example-auth-db-generator/target/init-example-auth-db-jar-with-dependencies.jar",
                 "-i", "101", "-d", "1", cwd=UP/"auth", **kw)
         (LOCAL/"provisioned").touch()
+
+
+def bundle_client():
     (LOCAL/"assets").mkdir(exist_ok=True)
     run(str(ROOT/"sst/node_modules/.bin/esbuild"), "sst/transport.cjs", "--bundle",
         "--platform=node", "--format=cjs", "--outfile=.local/assets/transport.cjs", "--log-level=warning")
@@ -127,3 +130,7 @@ if __name__ == "__main__":
         input_tree()
         provision()
         start()
+        evidence=LOCAL/"upstream-example.json"
+        if not evidence.exists():
+            from host_example import example
+            evidence.write_text(json.dumps(example(),indent=2)+"\n")

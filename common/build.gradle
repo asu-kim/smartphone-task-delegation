@@ -2,6 +2,7 @@ plugins { id 'com.android.library' }
 android {
     namespace 'org.example.calendar'
     compileSdk = 37
+    buildToolsVersion = '36.0.0'
     defaultConfig { minSdk = 29 }
     buildFeatures { aidl = true }
     sourceSets.main.assets.srcDir(rootProject.file('.local/assets'))
@@ -11,3 +12,11 @@ dependencies {
     implementation 'com.caoccao.javet:javet-node-android:6.0.2'
     testImplementation 'junit:junit:4.13.2'
 }
+def clientAssets = tasks.register('prepareSstAssets', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'python3', 'scripts/prepare-client.py'
+    inputs.files(rootProject.fileTree('sst') { include '*.cjs', '*.json', '*.patch' })
+    inputs.files(rootProject.file('scripts/host.py'), rootProject.file('scripts/prepare-client.py'))
+    outputs.file(rootProject.file('.local/assets/transport.cjs'))
+}
+tasks.named('preBuild') { dependsOn clientAssets }

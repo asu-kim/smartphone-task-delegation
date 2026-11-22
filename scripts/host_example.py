@@ -2,7 +2,7 @@
 import json
 import os
 import subprocess as sp
-from host import ROOT, UP, LOCAL, PORT, REV, input_tree, provision, start
+from host import UP, LOCAL, PORT, REV, input_tree
 
 def example():
     cwd = UP/"entity/node/example_entities"

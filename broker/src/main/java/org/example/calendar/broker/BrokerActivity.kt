@@ -39,8 +39,7 @@ class ApprovalActivity : Screen() {
         line("Scheduling helper · cal.helper")
         line("Monday, 15 March 2027 · UTC")
         line("10:00–10:30\n11:00–11:30\n14:00–14:30",24)
-        val scope=when(mode) { "events"->"selected slot and matching event rows"; "busy"->"selected slot and free/busy vector"; else->"selected slot" }
-        line("First available in the order shown. One use within ${ttl/1000} seconds. The helper receives the $scope.")
+        line("First available in the order shown. One use within ${ttl/1000} seconds. Authorize the helper to receive the selected slot.")
         val error=line("")
         button("Approve one use") {
             try {

@@ -12,20 +12,27 @@ class Assistant(private val ctx: Context) {
     }
     fun nextApproval() {
         if (task.isNotEmpty() && ctx.withBroker { it.status(task) }=="approved") error("Use or cancel the current approval first")
-        if (authStatus!="idle") revoke()
+        synchronized(policyLock) {
+            if (authStatus!="idle") {
+                try { revoke() } catch(e:Exception) {
+                    if (System.currentTimeMillis() < prefs.getLong("policyUntil",expiry)+1000L) throw e
+                    setStatus("idle")
+                }
+            }
+        }
     }
     fun grant(): String = synchronized(policyLock) {
         check(ctx.withBroker { it.status(task) }=="approved") { "Approval is no longer active" }
         if (authStatus=="granted") return@synchronized "DelegationGrant"
         if (authStatus!="idle") revoke()
         val seconds=((expiry-System.currentTimeMillis())/1000L).coerceIn(1L,600L)
-        setStatus("grant pending")
+        check(prefs.edit().putLong("policyUntil",expiry).putString("auth","grant pending").commit())
         val ack=Sst.get(ctx).call("privilege","DelegationGrant",seconds)
         setStatus("granted")
         ack
     }
     fun handoff() {
-        check(authStatus=="granted")
+        check(authStatus=="granted" && ctx.withBroker { it.status(task) }=="approved") { "Approval is no longer active" }
         ctx.withService(Apps.HELPER,"HelperService") { IHelper.Stub.asInterface(it).offer(task) }
     }
     fun cancelLocal()=ctx.withBroker { it.cancel(task) }

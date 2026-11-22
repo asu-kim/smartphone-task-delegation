@@ -28,8 +28,10 @@ class MainActivity : Screen() {
             }
         }
         button("Cancel approval") {
-            runAction(status) {
-                val local=assistant.cancelLocal()
+            Thread {
+                val local=try { assistant.cancelLocal() } catch(e:Exception) {
+                    runOnUiThread { status.text="Broker cancellation failed · "+e.message }; return@Thread
+                }
                 runOnUiThread { status.text="Broker · $local"; policy.text="SST · revocation requested" }
                 try {
                     assistant.revoke()
@@ -37,8 +39,7 @@ class MainActivity : Screen() {
                 } catch(e:Exception) {
                     runOnUiThread { policy.text="SST · revoke pending. Retry revocation." }
                 }
-                "Broker · $local"
-            }
+            }.start()
         }
         button("Retry revocation") { runAction(policy) { assistant.revoke(); "SST · revoke acknowledged" } }
     }
