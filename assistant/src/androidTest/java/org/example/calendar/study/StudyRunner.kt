@@ -107,16 +107,18 @@ class StudyRunner : Instrumentation() {
         check(actual==expected) { "$name received $actual" }
     }
     private fun noKey(name:String) {
-        val status=connect()
-        record("fresh","case" to name,"local" to targetContext.withBroker { it.status(agent.task) },
-            "freshKey" to !status.startsWith("error|"),"authReply" to (if(status.startsWith("error|")) status.removePrefix("error|") else "key issued"),
-            "helperPayload" to null)
-        if(!status.startsWith("error|")) helper { it.finish(status) }
-        check(status.contains("Auth alert! code: 1")) { "Expected an explicit Auth denial, observed $status" }
+        val local=targetContext.withBroker { it.status(agent.task) }
+        val attempt=JSONObject(helper { it.attemptFresh(agent.task) })
+        record("fresh","case" to name,"local" to local,"freshKey" to attempt.getBoolean("freshKey"),
+            "authReply" to attempt.getString("authReply"),"helperPayload" to attempt.get("helperPayload"))
+        check(!attempt.getBoolean("freshKey") && attempt.isNull("helperPayload") &&
+            attempt.getString("authReply").contains("Auth alert! code: 1")) { "Fresh redemption returned $attempt" }
     }
     private fun gates() {
         trial("absent-granted-repeat") {
             approve(5,"slot")
+            // Stage the real opaque handle while the policy is absent, so Auth is the only missing prerequisite.
+            targetContext.withService(Apps.HELPER,"HelperService") { IHelper.Stub.asInterface(it).offer(agent.task) }
             phase("pre-grant fresh request")
             noKey("before grant")
             phase("grant and fresh redemption")
