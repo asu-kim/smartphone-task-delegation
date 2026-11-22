@@ -1,0 +1,36 @@
+{
+  "variant": "protected debug",
+  "avd": "Pixel_10_Pro_XL",
+  "picker": "com.android.contactspicker",
+  "broker_apk_sha256": "d1064769821bd053859d8ed6cc1036b4d6647b846c891440fb63f970aab4a974",
+  "session": "10100132",
+  "offers": [
+    {
+      "task": "a2132ac0-1b55-42d8-b7b5-374f9bfe2a96",
+      "operation": "first_available"
+    },
+    {
+      "task": "3bba513b-8fd2-4651-9526-b0d8a7302fdd",
+      "operation": "prepare_invitation"
+    }
+  ],
+  "edge": {
+    "preview": "{\"denied\":\"operation\"}",
+    "canceled": "{\"denied\":\"canceled\"}",
+    "ack": "{\"draft\":\"prepared\"}",
+    "repeat": "{\"denied\":\"used\"}"
+  },
+  "phone_before": {
+    "total": 25,
+    "drafts": []
+  },
+  "phone_after": {
+    "total": 26,
+    "drafts": [
+      {
+        "email": "mira.finch@example.invalid",
+        "instant": "2027-04-12T11:00:00Z"
+      }
+    ]
+  }
+}

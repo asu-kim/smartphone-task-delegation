@@ -12,6 +12,12 @@ With the API 37 ARM64 research AVD named `Pixel_10_Pro_XL` running, use the foll
 
 The command creates a new directory under `.local/office/runs/`. A first argument can specify a new output directory. Source, APK and evidence digests, runtime pins and host placement are in the manifest. The approved office candidates are on April 12, 2027 UTC. The fixed invitation time is 11:00 UTC on that date. Instrumentation seeds two synthetic contacts under its fixture identity. The installed broker uses the API 37 picker and has no address-book permission.
 
+The protected APK has a separate screen-driven check. After the full run, the following command uses the actual owner controls, checks that a selected-email preview is denied, cancels scheduling and redeems the invitation over the held SST session. A read-only Java verifier runs under the broker UID on the emulator. It queries the draft count and the row for this synthetic task. [Protected APK observation](evidence/office-protected/observed.json)
+
+```sh
+OFFICE_STUDY=1 python3 evidence/office-protected/check.py .local/office/protected-repeat.json
+```
+
 The recorded office evidence is in [evidence/office-api37](evidence/office-api37/). Recompute the study and the historical Android-only comparison without a device, keys or model downloads.
 
 ```sh
