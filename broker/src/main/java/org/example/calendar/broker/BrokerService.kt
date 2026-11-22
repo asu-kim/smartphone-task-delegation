@@ -9,6 +9,15 @@ class BrokerService : Service() {
         override fun ready() { Apps.requireCaller(this@BrokerService, Apps.ASSISTANT, Apps.HELPER); startListener() }
         override fun cancel(task: String): String { Apps.requireCaller(this@BrokerService, Apps.ASSISTANT); return tasks.cancel(task) }
         override fun status(task: String): String { Apps.requireCaller(this@BrokerService, Apps.ASSISTANT); return tasks.status(task) }
+        override fun reconcile(recipient: String, grant: Boolean): String {
+            Apps.requireCaller(this@BrokerService, Apps.ASSISTANT)
+            startListener()
+            return ServicePolicy.get(this@BrokerService).reconcile(recipient,grant)
+        }
+        override fun policyStatus(recipient: String): String {
+            Apps.requireCaller(this@BrokerService, Apps.ASSISTANT)
+            return ServicePolicy.get(this@BrokerService).status(recipient)
+        }
         override fun bindSession(task: String, keyId: String): String {
             val pkg=Apps.requireCaller(this@BrokerService, Apps.HELPER, Apps.ASSISTANT)
             return tasks.ticket(task,"cal."+pkg.substringAfterLast('.'),keyId)
@@ -18,7 +27,12 @@ class BrokerService : Service() {
         synchronized(BrokerService::class.java) {
             if (!listening) {
                 val sst=Sst.get(this)
-                sst.release=tasks::release
+                sst.release={ entity,key,task,ticket,order,operation,phase ->
+                    val result=tasks.release(entity,key,task,ticket,order,operation,phase)
+                    if(entity=="cal.office" && phase=="commit" && operation!="list_grants" &&
+                        !org.json.JSONObject(result).has("denied")) ServicePolicy.get(this).settle(entity)
+                    result
+                }
                 sst.call("listen")
                 listening=true
             }

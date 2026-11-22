@@ -6,7 +6,7 @@ import re
 import subprocess as sp
 import sys
 from pathlib import Path
-from host import LOCAL, ROOT, ROLES, UP
+from host import LOCAL, ROOT, ROLES, UP, PREFIXES, REMOTE, PORT
 
 PREFIX = "org.example.calendar."
 SDK = Path(os.environ.get("ANDROID_HOME", Path.home()/"Library/Android/sdk"))
@@ -37,22 +37,29 @@ class Device:
     def prop(self,key):
         return self.output("shell","getprop",key)
     def write(self,pkg,name,data):
-        assert re.fullmatch(r"[a-zA-Z0-9_.]+",name)
-        self.command("exec-in",f"run-as {pkg} sh -c 'mkdir -p files && cat > files/{name}'",input=data)
+        assert re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*",name)
+        self.command("shell","-T",f"run-as {pkg} sh -c 'mkdir -p files && cat > files/{name}'",input=data)
     def install(self,variant):
         keys=UP/"entity/credentials/keys/cal"
         verifier={}
-        for role,group in ROLES.items():
+        for role,group in PREFIXES.items():
             verifier["cal."+role]=sp.check_output(["node","-e",
                 "const fs=require('fs'); process.stdout.write(require('./sst/identity.cjs').publicKey(fs.readFileSync(0)))"],
                 cwd=ROOT,input=(keys/(group+"MacKey.key")).read_bytes()).decode()
+        for role in REMOTE:
+            directory = LOCAL / role
+            directory.mkdir(mode=0o700, exist_ok=True)
+            (directory/"identity.json").write_text(json.dumps({"entity":"cal."+role,"authPort":PORT}))
+            for name,suffix in [("cipher","CipherKey"),("mac","MacKey")]:
+                (directory/(name+".key")).write_bytes((keys/(PREFIXES[role]+suffix+".key")).read_bytes())
         for role,group in ROLES.items():
             pkg=PREFIX+role
             apk=ROOT/role/"build/outputs/apk"/variant/(role+"-"+variant+".apk")
             self.command("install","-r","-t",str(apk))
-            identity={"entity":"cal."+role}
+            identity={"entity":"cal."+role,"authPort":PORT}
             if role=="broker":
                 identity["verifiers"]=verifier
+                identity["remoteEntities"]=["cal."+peer for peer in REMOTE]
             self.write(pkg,"identity.json",json.dumps(identity).encode())
             for name,src in [("cipher","CipherKey"),("mac","MacKey")]:
                 self.write(pkg,name+".key",(keys/(group+src+".key")).read_bytes())

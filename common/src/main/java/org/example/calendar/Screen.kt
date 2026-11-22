@@ -20,6 +20,7 @@ open class Screen : Activity() {
         }
         setContentView(ScrollView(this).apply { addView(column) })
     }
+    protected fun addControl(view: View) { column.addView(view) }
     fun title(text: String) { line(text, 30).setTypeface(null, Typeface.BOLD) }
     fun line(text: String, size: Int = 18) = TextView(this).also {
         it.text = text; it.textSize = size.toFloat(); it.setTextColor(Color.rgb(24, 47, 49))

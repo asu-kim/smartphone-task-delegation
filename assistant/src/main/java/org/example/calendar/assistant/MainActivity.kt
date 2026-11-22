@@ -9,6 +9,10 @@ class MainActivity : Screen() {
     val assistant by lazy { Assistant(this) }
     private lateinit var status: TextView
     private lateinit var policy: TextView
+    private val pending=ArrayDeque<String>()
+    @Volatile var latestProposal: Pair<String,List<String>>? = null
+    @Volatile var inferenceMillis=0L
+    private lateinit var grants: android.widget.LinearLayout
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         title("Scheduling assistant")
@@ -34,14 +38,65 @@ class MainActivity : Screen() {
                 }
                 runOnUiThread { status.text="Broker · $local"; policy.text="SST · revocation requested" }
                 try {
-                    assistant.revoke()
-                    runOnUiThread { policy.text="SST · revoke acknowledged" }
+                    val result=assistant.revoke()
+                    runOnUiThread { policy.text="SST · "+result }
                 } catch(e:Exception) {
                     runOnUiThread { policy.text="SST · revoke pending. Retry revocation." }
                 }
             }.start()
         }
-        button("Retry revocation") { runAction(policy) { assistant.revoke(); "SST · revoke acknowledged" } }
+        button("Retry revocation") { runAction(policy) { "SST · "+assistant.revoke() } }
+        button("Retry office policy") { runAction(policy) { "Office SST · "+assistant.revoke("cal.office") } }
+
+        button("Review office scheduling") { reviewOffice("first_available") }
+        button("Review office invitation") { reviewOffice("prepare_invitation") }
+        val request=android.widget.EditText(this).apply { hint="Ask the office agent for a time or an invitation" }
+        addControl(request)
+        button("Propose office tasks on this device") { proposeOffice(request.text.toString()) }
+        grants=android.widget.LinearLayout(this).apply { orientation=android.widget.LinearLayout.VERTICAL }
+        addControl(grants)
+        refreshGrants()
+    }
+    private fun refreshGrants() {
+        work.execute {
+            val live=assistant.records().filter { (id,record) ->
+                record.getString("recipient")=="cal.office" && record.getLong("expiry")>System.currentTimeMillis() &&
+                    withBroker { it.status(id) }=="approved"
+            }
+            runOnUiThread {
+                grants.removeAllViews()
+                for ((id,record) in live) {
+                    val item=android.widget.Button(this)
+                    item.isAllCaps=false
+                    item.text="Cancel "+record.getString("operation")+" "+id.take(8)
+                    item.setOnClickListener { runAction(status) {
+                        val result=assistant.withdraw(id)
+                        refreshGrants()
+                        "Broker · "+result.first+" / SST · "+result.second
+                    } }
+                    grants.addView(item)
+                }
+            }
+        }
+    }
+    fun reviewOffice(operation: String) {
+        require(operation in OfficeModel.operations)
+        startActivityForResult(Apps.intent(Apps.BROKER,"ApprovalActivity").putExtra("recipient","cal.office").putExtra("operation",operation),43)
+    }
+    fun proposeOffice(request: String) {
+        runAction(status) {
+            require(request.isNotBlank())
+            val start=android.os.SystemClock.elapsedRealtime()
+            val proposal=OfficeModel.propose(request)
+            inferenceMillis=android.os.SystemClock.elapsedRealtime()-start
+            latestProposal=proposal
+            runOnUiThread {
+                pending.clear()
+                pending.addAll(proposal.second)
+                if(pending.isNotEmpty()) reviewOffice(pending.removeFirst())
+            }
+            "Proposed "+proposal.second.joinToString()
+        }
     }
 
     fun requestApproval(model: Boolean) {
@@ -59,10 +114,24 @@ class MainActivity : Screen() {
     @Deprecated("Platform activity result contract")
     override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
-        if(requestCode!=42) return
+        if(requestCode!=42 && requestCode!=43) return
         if(resultCode==RESULT_OK && data!=null) {
-            assistant.remember(data.getStringExtra("task")!!,data.getLongExtra("expiry",0))
+            val id=data.getStringExtra("task")!!
+            val peer=data.getStringExtra("recipient") ?: "cal.helper"
+            assistant.remember(id,data.getLongExtra("expiry",0),peer,data.getStringExtra("operation") ?: "first_available")
+            if(requestCode==43) {
+                runAction(policy) {
+                    val result=assistant.grant(id)
+                    runOnUiThread {
+                        refreshGrants()
+                        if(pending.isNotEmpty()) reviewOffice(pending.removeFirst())
+                    }
+                    "Office SST · "+result
+                }
+                status.text="Office task approved."
+                return
+            }
             status.text="Owner approved three meeting times. Ready to delegate."
-        } else status.text="Owner declined."
+        } else { pending.clear(); status.text="Owner declined." }
     }
 }

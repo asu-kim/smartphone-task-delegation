@@ -11,7 +11,7 @@ import java.io.File
 import java.util.concurrent.*
 import java.util.concurrent.atomic.AtomicLong
 
-typealias Release = (String, String, String, String, String) -> String
+typealias Release = (String, String, String, String, String, String, String) -> String
 
 /** One Node event loop per Android process. All JS access stays on its owning thread. */
 class Sst private constructor(private val context: Context) {
@@ -43,7 +43,7 @@ class Sst private constructor(private val context: Context) {
                     node.await(V8AwaitMode.RunNoWait)
                 }
             } catch (e: Throwable) {
-                android.util.Log.e("CalendarSST", "Entity runtime stopped", e)
+                android.util.Log.e("CalendarSST", "Entity runtime stopped")
                 ready.completeExceptionally(e)
                 pending.values.forEach { it.completeExceptionally(e) }
             }
@@ -57,8 +57,8 @@ class Sst private constructor(private val context: Context) {
     }
 
     @V8Function
-    fun releaseToPeer(entity: String, key: String, task: String, ticket: String, order: String): String =
-        release?.invoke(entity, key, task, ticket, order) ?: """{"denied":"broker_unavailable"}"""
+    fun releaseToPeer(entity: String, key: String, task: String, ticket: String, order: String, operation: String, phase: String): String =
+        release?.invoke(entity, key, task, ticket, order, operation, phase) ?: """{"denied":"broker_unavailable"}"""
 
     fun call(op: String, vararg args: Any): String {
         ready.get(15, TimeUnit.SECONDS)

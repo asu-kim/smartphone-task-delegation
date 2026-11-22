@@ -18,36 +18,12 @@ class BrokerActivity : Screen() {
                 requestPermissions(arrayOf(Manifest.permission.READ_CALENDAR,Manifest.permission.WRITE_CALENDAR),1)
             else seed()
         }
+        button("Prepare office calendar") { runAction(status) { StudyCalendar(this,true).seed(5); "Office fixture ready · 12 April 2027 UTC" } }
         button("Open scheduling assistant") { startActivity(Apps.intent(Apps.ASSISTANT,"MainActivity")) }
     }
     private fun seed() = runAction(status) { StudyCalendar(this).seed(5); "Verified · 10:00 busy · 11:00 free · 14:00 busy" }
     override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
         super.onRequestPermissionsResult(code,permissions,results)
         if (code==1 && results.isNotEmpty() && results.all { it==PackageManager.PERMISSION_GRANTED }) seed()
-    }
-}
-
-class ApprovalActivity : Screen() {
-    override fun onCreate(state: Bundle?) {
-        super.onCreate(state)
-        if (callingPackage!=Apps.ASSISTANT || packageManager.checkSignatures(Apps.ASSISTANT,packageName)!=PackageManager.SIGNATURE_MATCH) {
-            finish(); return
-        }
-        val mode=Interface.mode(this)
-        val ttl=Interface.ttl(this)
-        title("Approve meeting times")
-        line("Scheduling helper · cal.helper")
-        line("Monday, 15 March 2027 · UTC")
-        line("10:00–10:30\n11:00–11:30\n14:00–14:30",24)
-        line("First available in the order shown. One use within ${ttl/1000} seconds. Authorize the helper to receive the selected slot.")
-        val error=line("")
-        button("Approve one use") {
-            try {
-                val expiry=System.currentTimeMillis()+ttl
-                val task=Tasks.get(this).approve(expiry,mode)
-                setResult(RESULT_OK,Intent().putExtra("task",task).putExtra("expiry",expiry)); finish()
-            } catch (e: Exception) { error.text=e.message }
-        }
-        button("Decline") { setResult(RESULT_CANCELED); finish() }
     }
 }

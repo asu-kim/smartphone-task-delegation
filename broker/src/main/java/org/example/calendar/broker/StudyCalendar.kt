@@ -16,9 +16,10 @@ object Slots {
     fun first(busy: List<Boolean>, order: List<String>) = order.firstOrNull { !busy[ids.indexOf(it)] } ?: "none"
 }
 
-class StudyCalendar(context: Context) {
+class StudyCalendar(context: Context, private val office: Boolean = false) {
     private val resolver = context.contentResolver
-    private val account = "calendar-delegation-fixture"
+    private val account = if (office) "office-delegation-fixture" else "calendar-delegation-fixture"
+    private val starts = if (office) Slots.ids.map { Instant.parse("2027-04-12T${it}:00Z").toEpochMilli() } else Slots.starts
     private val syncUri = Calendars.CONTENT_URI.buildUpon()
         .appendQueryParameter(C.CALLER_IS_SYNCADAPTER, "true")
         .appendQueryParameter(Calendars.ACCOUNT_NAME, account)
@@ -36,8 +37,9 @@ class StudyCalendar(context: Context) {
             put(Calendars.OWNER_ACCOUNT, account); put(Calendars.CALENDAR_ACCESS_LEVEL, Calendars.CAL_ACCESS_OWNER)
             put(Calendars.VISIBLE, 1); put(Calendars.SYNC_EVENTS, 1); put(Calendars.CALENDAR_TIME_ZONE, "UTC")
         })))
-        Slots.starts.forEachIndexed { index, start ->
-            val title = listOf("Lab inventory", "Parcel collection", "Room inspection")[index]
+        starts.forEachIndexed { index, start ->
+            val title = if (office) listOf("Print check","Studio review","Sample delivery")[index]
+                else listOf("Lab inventory", "Parcel collection", "Room inspection")[index]
             val busy = mask and (4 shr index) != 0
             val time = start + if (busy) 0 else 7 * 86400000L
             val row = ContentValues().apply {
@@ -60,7 +62,7 @@ class StudyCalendar(context: Context) {
 
     fun scan(columns: Array<String>? = arrayOf(Events._ID), visit: (Cursor) -> Unit = {}): List<Boolean> {
         val id = checkNotNull(calendarId()) { "Open the broker and seed its synthetic calendar" }
-        return Slots.starts.map { start ->
+        return starts.map { start ->
             resolver.query(Events.CONTENT_URI, columns,
                 "calendar_id=? AND deleted=0 AND availability=? AND dtstart<? AND dtend>?",
                 arrayOf(id.toString(), Events.AVAILABILITY_BUSY.toString(), (start+Slots.HALF_HOUR).toString(),start.toString()),

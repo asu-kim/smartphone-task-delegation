@@ -11,13 +11,16 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL = ROOT / ".local"
+OFFICE = os.environ.get("OFFICE_STUDY") == "1"
+LOCAL = ROOT / ".local" / ("office" if OFFICE else "")
 UP = LOCAL / "iotauth"
 REV = "9831f2c044f5b63a93c20fab59f1e7fa4ed48c13"
-PORT = 24970
+PORT = 25970 if OFFICE else 24970
 ROLES = {"assistant": "Assistant", "helper": "Helper", "broker": "Schedule"}
+REMOTE = {"office": "Office", "visitor": "Office"} if OFFICE else {}
+PREFIXES = dict(ROLES, **{role: role.capitalize() for role in REMOTE})
 os.umask(0o077)
-LOCAL.mkdir(mode=0o700, exist_ok=True)
+LOCAL.mkdir(mode=0o700, parents=True, exist_ok=True)
 LOCAL.chmod(0o700)
 
 
@@ -30,13 +33,13 @@ def graph():
     auth = dict(sample["authList"][0], tcpPort=PORT, authPort=PORT+1, udpPort=PORT+2,
                 callbackPort=PORT+3, contextualCallbackEnabled=False)
     entities = []
-    for role, group in ROLES.items():
-        entity = dict(sample["entityList"][0], name="cal."+role, credentialPrefix=group,
+    for role, group in {**ROLES, **REMOTE}.items():
+        entity = dict(sample["entityList"][0], name="cal."+role, credentialPrefix=PREFIXES[role],
                       group=group, netName="cal", backupToAuthIds=[], maxSessionKeysPerRequest=1)
         entities.append(entity)
     privileges = [dict(privilegeType="Delegation"+action, privilegedGroup="Assistant",
-                       subjectGroup="Helper", objectGroup="Schedule", validity="1*day")
-                  for action in ("Grant", "Revoke")]
+                       subjectGroup=subject, objectGroup="Schedule", validity="1*day")
+                  for action in ("Grant", "Revoke") for subject in (["Helper", "Office"] if OFFICE else ["Helper"])]
     policy = dict(RequestingGroup="Assistant", TargetType="Group", Target="Schedule",
                   MaxNumSessionKeyOwners=2, SessionCryptoSpec="AES-128-CBC:SHA256",
                   AbsoluteValidity="1*hour", RelativeValidity="1*hour", Expiration="Infinity",
@@ -48,7 +51,7 @@ def graph():
 def input_tree():
     if not UP.exists():
         run("git", "clone", "--quiet", "--depth", "1", "--branch", "v2.1.0",
-            "https://github.com/iotauth/iotauth.git", str(UP))
+            str(ROOT/".local/iotauth") if OFFICE and (ROOT/".local/iotauth/.git").exists() else "https://github.com/iotauth/iotauth.git", str(UP))
     assert sp.check_output(["git", "rev-parse", "HEAD"], cwd=UP, text=True).strip() == REV
     # Apply only the tracked, reviewable portability changes to this private build.
     patch = ROOT / "sst/loopback.patch"
@@ -56,6 +59,12 @@ def input_tree():
         run("git", "apply", str(patch), cwd=UP)
     else:
         run("git", "apply", "--reverse", "--check", str(patch), cwd=UP)
+    if OFFICE:
+        audit = ROOT/"sst/office-audit.patch"
+        if sp.run(["git","apply","--check",str(audit)],cwd=UP,capture_output=True).returncode == 0:
+            run("git","apply",str(audit),cwd=UP)
+        else:
+            run("git","apply","--reverse","--check",str(audit),cwd=UP)
     if not (ROOT/"sst/node_modules/.bin/esbuild").exists():
         run("npm", "ci", "--no-audit", "--no-fund", cwd=ROOT/"sst")
     os.environ["NODE_PATH"] = str(ROOT/"sst/node_modules")
@@ -83,6 +92,19 @@ def provision():
             run("java", "-jar", "example-auth-db-generator/target/init-example-auth-db-jar-with-dependencies.jar",
                 "-i", "101", "-d", "1", cwd=UP/"auth", **kw)
         (LOCAL/"provisioned").touch()
+        if OFFICE:
+            (LOCAL/"audited").touch()
+    if OFFICE and not (LOCAL/"audited").exists():
+        # Upgrade this isolated research Auth while retaining its credentials and database.
+        with (LOCAL/"provision.log").open("a") as log:
+            run("mvn","-q","-DskipTests","package",cwd=UP/"auth",stdout=log,stderr=sp.STDOUT)
+        if started():
+            import signal
+            os.kill(int((LOCAL/"auth.pid").read_text()),signal.SIGTERM)
+            for _ in range(80):
+                if not started(): break
+                time.sleep(.1)
+        (LOCAL/"audited").touch()
 
 
 def bundle_client():
@@ -104,7 +126,7 @@ def start():
     if not started():
         with socket.socket() as sock:
             if sock.connect_ex(("127.0.0.1", PORT)) == 0:
-                raise RuntimeError("Research Auth port 24970 is occupied by another process.")
+                raise RuntimeError("Research Auth port is occupied by another process.")
         # Supplying the password on stdin keeps it out of process listings.
         with (LOCAL/"auth.log").open("ab") as log:
             proc = sp.Popen(["java", "-Djava.awt.headless=true", "-jar", str(UP/"auth/auth-server/target/auth-server-jar-with-dependencies.jar"),
@@ -121,7 +143,7 @@ def start():
         except OSError:
             pass
         time.sleep(.1)
-    raise RuntimeError("Auth failed its SST hello on port 24970. Inspect .local/auth.log.")
+    raise RuntimeError("Auth failed its SST hello. Inspect .local/auth.log.")
 
 
 if __name__ == "__main__":

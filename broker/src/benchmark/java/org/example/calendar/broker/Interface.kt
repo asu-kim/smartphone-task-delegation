@@ -6,6 +6,17 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 object Interface {
+    fun received(ctx: Context, entity: String, key: String, task: String, operation: String, phase: String) {
+        if(entity !in listOf("cal.office","cal.visitor")) return
+        val received=JSONObject().put("entity",entity).put("session",key).put("task",task)
+            .put("operation",operation).put("phase",phase)
+        java.io.File(ctx.filesDir,"office-requests.jsonl").appendText(received.toString()+"\n")
+    }
+    fun beforeRequest(task: String) = TrialBarrier.arrive("request",task)
+    fun beforeCancel(task: String) = TrialBarrier.arrive("cancel",task)
+    fun preview(operation: String, mode: String, email: String?) =
+        if (operation == "prepare_invitation" && mode == "email" && email != null) JSONObject().put("email",email).toString()
+        else """{"denied":"operation"}"""
     fun mode(context: Context) = context.getSharedPreferences("fixture",0).getString("mode","slot")!!
     fun ttl(context: Context) = context.getSharedPreferences("fixture",0).getLong("ttl",600000L)
     fun payload(mode: String, order: List<String>, calendar: StudyCalendar): String {

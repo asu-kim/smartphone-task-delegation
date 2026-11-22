@@ -1,0 +1,18 @@
+--- a/auth/auth-server/src/main/java/org/iot/auth/server/EntityConnectionHandler.java
++++ b/auth/auth-server/src/main/java/org/iot/auth/server/EntityConnectionHandler.java
+@@ -200,6 +200,7 @@
+             DecPayloadAndRegisteredEntity dec = decryptPayloadWithDistKey(payload);
+             SessionKeyReqMessage sessionKeyReqMessage = new SessionKeyReqMessage(type, dec.getPayload());
+ 
++            getLogger().info("Office study authenticated key requester {}", dec.getRegisteredEntity().getName());
+             SessionKeysAndSpec ret =
+                     processSessionKeyReq(dec.getRegisteredEntity(), new SessionKeyReqInternal(sessionKeyReqMessage.getEntityName(), sessionKeyReqMessage.getAuthNonce(), 
+                         sessionKeyReqMessage.getNumKeys(), sessionKeyReqMessage.getPurpose()), authNonce);
+@@ -208,6 +209,7 @@
+ 
+             sendSessionKeyResp(dec.getRegisteredEntity().getDistributionKey(), sessionKeyReqMessage.getEntityNonce(),
+                     sessionKeyList, sessionCryptoSpec, null);
++            getLogger().info("Office study key response sent");
+             close();
+         }
+         else if (type == MessageType.DELEGATED_ACCESS_REQ_IN_PUB_ENC) {

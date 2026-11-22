@@ -22,8 +22,10 @@ class StudyRunner : Instrumentation() {
     private lateinit var rows: File
     private var failures=0
     private val oracle=listOf("10:00","10:00","10:00","10:00","11:00","11:00","14:00","none")
-    override fun onCreate(arguments: Bundle?) { super.onCreate(arguments); start() }
+    private var office: String?=null
+    override fun onCreate(arguments: Bundle?) { super.onCreate(arguments); office=arguments?.getString("office"); start() }
     override fun onStart() {
+        office?.let { OfficeStudy(this).run(it); return }
         rows=File(targetContext.filesDir,"observations.jsonl")
         rows.writeText("")
         try {
