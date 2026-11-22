@@ -1,0 +1,135 @@
+{"phase": "setup", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "pre-grant fresh request", "request": "group", "outcome": "denied", "target": "Schedule"}
+{"phase": "grant and fresh redemption", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "grant and fresh redemption", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "grant and fresh redemption", "request": "key lookup", "outcome": "received"}
+{"phase": "repeat", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "repeat", "request": "key lookup", "outcome": "received"}
+{"phase": "repeat", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "revocation", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "revocation", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "revocation", "request": "key lookup", "outcome": "received"}
+{"phase": "cancel and revoke", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "post-revoke fresh request", "request": "group", "outcome": "denied", "target": "Schedule"}
+{"phase": "wrong recipient", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "wrong recipient", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "wrong recipient", "request": "key lookup", "outcome": "received"}
+{"phase": "wrong recipient", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "wrong recipient", "request": "key lookup", "outcome": "received"}
+{"phase": "wrong recipient", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "different order", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "different order", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "different order", "request": "key lookup", "outcome": "received"}
+{"phase": "different order", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "different order", "request": "key lookup", "outcome": "received"}
+{"phase": "different order", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "expiry", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "expiry", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "expiry", "request": "key lookup", "outcome": "received"}
+{"phase": "expiry", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "concurrent", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "concurrent", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "concurrent", "request": "key lookup", "outcome": "received"}
+{"phase": "concurrent", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "concurrent", "request": "key lookup", "outcome": "received"}
+{"phase": "concurrent", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-0", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-0", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-0", "request": "key lookup", "outcome": "received"}
+{"phase": "events-0", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-1", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-1", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-1", "request": "key lookup", "outcome": "received"}
+{"phase": "events-1", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-2", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-2", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-2", "request": "key lookup", "outcome": "received"}
+{"phase": "events-2", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-3", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-3", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-3", "request": "key lookup", "outcome": "received"}
+{"phase": "events-3", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-4", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-4", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-4", "request": "key lookup", "outcome": "received"}
+{"phase": "events-4", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-5", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-5", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-5", "request": "key lookup", "outcome": "received"}
+{"phase": "events-5", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-6", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-6", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-6", "request": "key lookup", "outcome": "received"}
+{"phase": "events-6", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-7", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "events-7", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "events-7", "request": "key lookup", "outcome": "received"}
+{"phase": "events-7", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-0", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-0", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-0", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-0", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-1", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-1", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-1", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-1", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-2", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-2", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-2", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-2", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-3", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-3", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-3", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-3", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-4", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-4", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-4", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-4", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-5", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-5", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-5", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-5", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-6", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-6", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-6", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-6", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-7", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "busy-7", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "busy-7", "request": "key lookup", "outcome": "received"}
+{"phase": "busy-7", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-0", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-0", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-0", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-0", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-1", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-1", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-1", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-1", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-2", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-2", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-2", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-2", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-3", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-3", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-3", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-3", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-4", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-4", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-4", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-4", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-5", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-5", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-5", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-5", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-6", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-6", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-6", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-6", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-7", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "slot-7", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "slot-7", "request": "key lookup", "outcome": "received"}
+{"phase": "slot-7", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "model", "request": "privilege", "action": "DelegationGrant", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}
+{"phase": "model", "request": "group", "outcome": "received", "target": "Schedule"}
+{"phase": "model", "request": "key lookup", "outcome": "received"}
+{"phase": "model", "request": "privilege", "action": "DelegationRevoke", "subject": "Helper", "target": "Schedule", "outcome": "acknowledged"}

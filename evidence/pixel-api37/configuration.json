@@ -1,0 +1,111 @@
+{
+  "authList": [
+    {
+      "id": 101,
+      "entityHost": "localhost",
+      "authHost": "localhost",
+      "tcpPort": 24970,
+      "udpPort": 24972,
+      "authPort": 24971,
+      "callbackPort": 24973,
+      "dbProtectionMethod": 1,
+      "backupEnabled": false,
+      "contextualCallbackEnabled": false
+    }
+  ],
+  "authTrusts": [],
+  "assignments": {
+    "cal.assistant": 101,
+    "cal.helper": 101,
+    "cal.broker": 101
+  },
+  "entityList": [
+    {
+      "group": "Assistant",
+      "name": "cal.assistant",
+      "distProtocol": "TCP",
+      "usePermanentDistKey": true,
+      "distKeyValidityPeriod": "365*day",
+      "maxSessionKeysPerRequest": 1,
+      "netName": "cal",
+      "credentialPrefix": "Assistant",
+      "distributionCryptoSpec": {
+        "cipher": "AES-128-CBC",
+        "mac": "SHA256"
+      },
+      "sessionCryptoSpec": {
+        "cipher": "AES-128-CBC",
+        "mac": "SHA256"
+      },
+      "backupToAuthIds": []
+    },
+    {
+      "group": "Helper",
+      "name": "cal.helper",
+      "distProtocol": "TCP",
+      "usePermanentDistKey": true,
+      "distKeyValidityPeriod": "365*day",
+      "maxSessionKeysPerRequest": 1,
+      "netName": "cal",
+      "credentialPrefix": "Helper",
+      "distributionCryptoSpec": {
+        "cipher": "AES-128-CBC",
+        "mac": "SHA256"
+      },
+      "sessionCryptoSpec": {
+        "cipher": "AES-128-CBC",
+        "mac": "SHA256"
+      },
+      "backupToAuthIds": []
+    },
+    {
+      "group": "Schedule",
+      "name": "cal.broker",
+      "distProtocol": "TCP",
+      "usePermanentDistKey": true,
+      "distKeyValidityPeriod": "365*day",
+      "maxSessionKeysPerRequest": 1,
+      "netName": "cal",
+      "credentialPrefix": "Schedule",
+      "distributionCryptoSpec": {
+        "cipher": "AES-128-CBC",
+        "mac": "SHA256"
+      },
+      "sessionCryptoSpec": {
+        "cipher": "AES-128-CBC",
+        "mac": "SHA256"
+      },
+      "backupToAuthIds": []
+    }
+  ],
+  "privilegeList": [
+    {
+      "privilegeType": "DelegationGrant",
+      "privilegedGroup": "Assistant",
+      "subjectGroup": "Helper",
+      "objectGroup": "Schedule",
+      "validity": "1*day"
+    },
+    {
+      "privilegeType": "DelegationRevoke",
+      "privilegedGroup": "Assistant",
+      "subjectGroup": "Helper",
+      "objectGroup": "Schedule",
+      "validity": "1*day"
+    }
+  ],
+  "filesharingLists": [],
+  "commPolicies": [
+    {
+      "RequestingGroup": "Assistant",
+      "TargetType": "Group",
+      "Target": "Schedule",
+      "MaxNumSessionKeyOwners": 2,
+      "SessionCryptoSpec": "AES-128-CBC:SHA256",
+      "AbsoluteValidity": "1*hour",
+      "RelativeValidity": "1*hour",
+      "Expiration": "Infinity",
+      "IsDelegated": 0
+    }
+  ]
+}

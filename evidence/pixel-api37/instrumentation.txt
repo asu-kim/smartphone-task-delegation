@@ -1,0 +1,4 @@
+INSTRUMENTATION_RESULT: failures=0
+INSTRUMENTATION_RESULT: stream=Calendar trials finished with 0 failure(s).
+
+INSTRUMENTATION_CODE: -1

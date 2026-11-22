@@ -1,0 +1,23 @@
+[
+  {
+    "package": "org.example.calendar.assistant",
+    "uid": 10232,
+    "principal": "cal.assistant",
+    "read_calendar": false,
+    "write_calendar": false
+  },
+  {
+    "package": "org.example.calendar.helper",
+    "uid": 10233,
+    "principal": "cal.helper",
+    "read_calendar": false,
+    "write_calendar": false
+  },
+  {
+    "package": "org.example.calendar.broker",
+    "uid": 10234,
+    "principal": "cal.broker",
+    "read_calendar": true,
+    "write_calendar": true
+  }
+]

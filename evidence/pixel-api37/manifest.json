@@ -1,0 +1,82 @@
+{
+  "source_sha256": "5a17ed3c9f6fdfc2ca02f7430628bc6f0184288b6dc920682cf4b4ea34b6cb5f",
+  "git_head": "837629688c650f3152d4b521215e6a1c2d3c3213",
+  "measurement_source_dirty": false,
+  "finished_utc": "2026-11-22T05:52:01.931283+00:00",
+  "reproduction": "./scripts/run-emulator-study.sh",
+  "recorded_bytes_sha256": "2229b9d0ff119d285dae659e34406a950a26ec218d3e04bbd70b61ed0958b93d",
+  "host": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "macos": "26.5.2",
+    "services": [
+      "SST Auth 101"
+    ]
+  },
+  "emulator": {
+    "avd": "Pixel_10_Pro_XL",
+    "api": "37",
+    "abi": "arm64-v8a",
+    "fingerprint": "google/sdk_gphone64_arm64/emu64a:17/CE2A.260420.051.A2/16418371:user/release-keys",
+    "system_image_emulator": "37.3.10",
+    "placement": [
+      "assistant + model",
+      "helper",
+      "broker + Calendar Provider"
+    ]
+  },
+  "build": {
+    "gradle": "9.4.1",
+    "android_gradle_plugin": "9.2.0",
+    "compile_sdk": 37,
+    "target_sdk": 35,
+    "build_tools": "36.0.0",
+    "gradle_jdk": "openjdk version \"25.0.4\" 2026-07-21",
+    "javet_node_android": "6.0.2",
+    "onnxruntime_android": "1.23.2"
+  },
+  "sst": {
+    "auth_revision": "9831f2c044f5b63a93c20fab59f1e7fa4ed48c13",
+    "node_client_revision": "9831f2c044f5b63a93c20fab59f1e7fa4ed48c13",
+    "c_reference_revision": "cf95b850ec6eb23368f277593a7f632fa98b1ee4",
+    "patch_sha256": "fd44180af5aac96f43577529b3b18b34ebcb4ca5c8a151e7bedd78eda7320a76",
+    "graph_sha256": "045372cdd8f386d3839f0be31e3c7d5829bb1494f5d524b2b4ac723372814ec4",
+    "entity_transport": "TCP",
+    "session_spec": "AES-128-CBC:SHA256",
+    "auth_address_on_emulator": "10.0.2.2:24970",
+    "peer_endpoint": "127.0.0.1:24980",
+    "session_absolute_seconds": 600,
+    "session_relative_seconds": 120
+  },
+  "model": {
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+    "role": "intent routing"
+  },
+  "fixture": {
+    "date": "2027-03-15",
+    "zone": "UTC",
+    "minutes": 30,
+    "ordered_starts": [
+      "10:00",
+      "11:00",
+      "14:00"
+    ],
+    "bits": "1=busy, most significant bit first"
+  },
+  "benchmark_apk_sha256": {
+    "assistant": "edcc0928cbd1e6cbdcbc05991683418c101b3a7c4831246d080cacc7684d84fc",
+    "helper": "d50d4d9611c1d8e686cb54315fc7b0934b6f1232c70b9049ebd66a099c547b7e",
+    "broker": "50e4bb17bf4814b98b3fa2ab6bf0daccc86f06786dfc3b4c0399079798ac907c"
+  },
+  "jvm_tests": [
+    {
+      "name": "org.example.calendar.broker.SlotsTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ]
+}

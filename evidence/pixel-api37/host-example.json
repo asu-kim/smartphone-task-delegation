@@ -1,0 +1,21 @@
+{
+  "revision": "9831f2c044f5b63a93c20fab59f1e7fa4ed48c13",
+  "placement": "Mac",
+  "upstream_entry": "entity/node/example_entities/autoPrivilege.js",
+  "observations": [
+    {
+      "actor": "cal.assistant",
+      "action": "DelegationGrant",
+      "subject": "Helper",
+      "object": "Schedule",
+      "acknowledged": true
+    },
+    {
+      "actor": "cal.assistant",
+      "action": "DelegationRevoke",
+      "subject": "Helper",
+      "object": "Schedule",
+      "acknowledged": true
+    }
+  ]
+}
