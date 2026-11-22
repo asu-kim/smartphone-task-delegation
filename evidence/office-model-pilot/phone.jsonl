@@ -1,0 +1,12 @@
+{"case":"model-schedule","event":94,"command":"count","arguments":{},"result":{"count":5}}
+{"case":"model-schedule","event":95,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"model-schedule","event":96,"command":"model","arguments":{"request":"Find the first available meeting time."},"result":{"raw":"{\"plan\":\"schedule\"}","inference_ms":620,"approvals":[{"operation":"first_available","task":"fed8e346-bee2-4d3f-80fd-dfcbb0fbd056"}],"calls":["first_available"]}}
+{"case":"model-schedule","event":104,"command":"drafts","arguments":{"task":"fed8e346-bee2-4d3f-80fd-dfcbb0fbd056"},"result":{"drafts":[]}}
+{"case":"model-schedule","event":105,"command":"state","arguments":{"task":"fed8e346-bee2-4d3f-80fd-dfcbb0fbd056"},"result":{"state":"used"}}
+{"case":"model-schedule","event":106,"command":"count","arguments":{},"result":{"count":5}}
+{"case":"model-both","event":108,"command":"count","arguments":{},"result":{"count":5}}
+{"case":"model-both","event":109,"command":"fixture","arguments":{"mode":"slot","mask":5,"ttl":600000},"result":{"bits":"101"}}
+{"case":"model-both","event":110,"command":"model","arguments":{"request":"Find the first available meeting time and prepare an invitation."},"result":{"raw":"{\"plan\":\"schedule\"}","inference_ms":101,"approvals":[{"operation":"first_available","task":"39c2d53f-5ddc-4d57-b20b-05b5f3066ddb"}],"calls":["first_available"]}}
+{"case":"model-both","event":118,"command":"drafts","arguments":{"task":"39c2d53f-5ddc-4d57-b20b-05b5f3066ddb"},"result":{"drafts":[]}}
+{"case":"model-both","event":119,"command":"state","arguments":{"task":"39c2d53f-5ddc-4d57-b20b-05b5f3066ddb"},"result":{"state":"used"}}
+{"case":"model-both","event":120,"command":"count","arguments":{},"result":{"count":5}}

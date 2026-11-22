@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+out="${1:-.local/office/runs/$(date -u +%Y%m%dT%H%M%SZ)}"
+if [[ -e "$out" ]]; then echo "Choose a new output directory." >&2; exit 1; fi
+# Gradle bundles the common client from the pinned baseline source checkout.
+env -u OFFICE_STUDY python3 scripts/prepare-client.py
+env OFFICE_STUDY=1 python3 scripts/host.py
+bash scripts/office-models.sh
+env -u OFFICE_STUDY ./scripts/build.sh assembleDebug testDebugUnitTest assembleBenchmark :assistant:assembleBenchmarkAndroidTest
+env OFFICE_STUDY=1 python3 scripts/device.py benchmark
+restore_protected() { env OFFICE_STUDY=1 python3 scripts/device.py debug; }
+trap restore_protected EXIT
+env OFFICE_STUDY=1 python3 scripts/office_capture.py "$out"
+python3 scripts/office_results.py "$out" "$out/results"
+echo "Office capture and derived tables saved in $out"

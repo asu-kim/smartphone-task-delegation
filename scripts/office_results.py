@@ -69,7 +69,7 @@ def analyze(folder,out):
     assert initial["result"]["session"]==kept["arguments"]["session"]
     assert "Auth alert! code: 1" in refused["result"]["error"] and replies(case)==[denial("canceled")] and effects(case)==0
     decisions=select(auth,case)
-    revoke=next(r["event"] for r in decisions if r["decision"]=="DelegationRevoke")
+    revoke=next(r["event"] for r in decisions if r["decision"]=="DelegationRevoke" and r["event"]>cancel["event"])
     assert any(r["event"]>revoke and r["request"]=="fresh key" and r["decision"]=="denied" and r["peer"]=="cal.office" for r in decisions)
     assert replies("cancel-first")==[denial("canceled")]*2 and effects("cancel-first")==0
     assert replies("commit-first")==[ACK,denial("used")] and effects("commit-first")==1
@@ -107,7 +107,7 @@ def analyze(folder,out):
         payloads=[json.loads(r["wire"]) for r in executed]
         drafts=effects(case)
         model_runs.append(dict(case=case,expected=expected,proposal=p["result"]["calls"],executed=operations,drafts=drafts,
-            phone_ms=p["result"]["inference_ms"],edge_ms=[r["proposal"]["inference_ms"] for r in model_calls],
+            phone_ms=p["result"]["inference_ms"],edge_ms=[r["proposal"]["inference_ms"] for r in model_calls if "proposal" in r],
             correct=p["result"]["calls"]==operations==expected and payloads==[slot if op==SCHEDULE else ACK for op in expected]
                 and drafts==int(DRAFT in expected)))
     timings={}

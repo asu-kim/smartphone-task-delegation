@@ -82,14 +82,14 @@ def models(d):
     directory=LOCAL/"models"
     target="/data/local/tmp/calendar-office-model-b12617"
     d.command("shell","mkdir","-p",target)
-    files=[directory/"android/llama-server",*sorted((directory/"android").glob("*.so")),directory/"smollm2.gguf"]
+    files=[directory/"android/llama-server",*sorted((directory/"android").glob("*.so")),directory/"qwen.gguf"]
     for path in files: d.command("push","--sync",str(path),target+"/",stdout=sp.DEVNULL,stderr=sp.DEVNULL)
     flags="-c 1024 -np 1 -t 2 -ngl 0 --offline --log-disable --host 127.0.0.1"
     with (LOCAL/"model-start.log").open("w") as log:
         mac=sp.Popen([str(directory/"macos/llama-server"),"-m",str(directory/"smollm2.gguf"),
             *flags.split(),"--port","28182"],cwd=directory/"macos",stdout=log,stderr=log)
         # The two inference servers have distinct fixed loopback endpoints.
-        android=sp.Popen([ADB,"-s",d.serial,"shell",f"cd {target} && chmod 700 llama-server && export LD_LIBRARY_PATH={target} && exec ./llama-server -m smollm2.gguf {flags} --port 28181"],
+        android=sp.Popen([ADB,"-s",d.serial,"shell",f"cd {target} && chmod 700 llama-server && export LD_LIBRARY_PATH={target} && exec ./llama-server -m qwen.gguf {flags} --port 28181"],
             stdout=log,stderr=log)
         try:
             with forwarding(d,28181) as checkport:

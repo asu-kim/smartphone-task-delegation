@@ -2,7 +2,6 @@
 import argparse
 import contextlib
 import datetime
-import hashlib
 import json
 import os
 import platform
@@ -249,8 +248,8 @@ def main():
             lines=broker_requests()[begin:]
             (out/"broker-requests.jsonl").write_text("".join(line+"\n" for line in lines))
     assert start_digest==source_digest()
-    modelspec=dict(model="HuggingFaceTB/SmolLM2-360M-Instruct",format="Q4_K_M GGUF",runtime="llama.cpp b12617",
-        sha256=sha(LOCAL/"models/smollm2.gguf"),android_binary_sha256=sha(LOCAL/"models/android/llama-server"),
+    modelspec=dict(android_model="Qwen/Qwen2.5-0.5B-Instruct",mac_model="HuggingFaceTB/SmolLM2-360M-Instruct",format="Q4_K_M GGUF",runtime="llama.cpp b12617",
+        mac_model_sha256=sha(LOCAL/"models/smollm2.gguf"),android_model_sha256=sha(LOCAL/"models/qwen.gguf"),android_binary_sha256=sha(LOCAL/"models/android/llama-server"),
         mac_binary_sha256=sha(LOCAL/"models/macos/llama-server"),generation={"temperature":0,"seed":7,"max_tokens":32},
         placement=["separate emulator loopback process called by the Android assistant","separate Mac loopback process called by the office client"]) if "inference" in args.sections else None
     spec=dict(**commit,source_sha256=start_digest,started_utc=start,finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),

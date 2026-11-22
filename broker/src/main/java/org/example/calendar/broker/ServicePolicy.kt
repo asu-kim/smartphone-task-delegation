@@ -26,9 +26,15 @@ class ServicePolicy private constructor(private val context: Context) {
             // Leave the durable pending state for the next retry.
         } },delay,java.util.concurrent.TimeUnit.MILLISECONDS)
     }
-    @Synchronized fun deadline(peer: String, requested: Long): Long {
+    fun deadline(peer: String, requested: Long): Long {
         val lease = prefs.getLong("$peer.end",0)
         return if (status(peer) != "idle" && lease > System.currentTimeMillis()) minOf(requested,lease) else requested
+    }
+    fun recoverOfficeLease() {
+        if(status("cal.office") != "idle") {
+            val delay=(tasks.activeUntil("cal.office")-System.currentTimeMillis()).coerceAtLeast(0)
+            settle("cal.office",delay)
+        }
     }
     private fun save(peer: String, state: String, end: Long) {
         check(prefs.edit().putString(peer,state).putLong("$peer.end",end).commit())

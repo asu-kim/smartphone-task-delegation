@@ -11,12 +11,8 @@ async function choose(offers) {
     const choices = ['first_available','prepare_invitation','finish'];
     const names = offers.map(offer => offer.operation);
     const messages = [
-        {role:'system',content:'Choose one available approved tool. Use first_available before prepare_invitation when both are available. Use finish only when the list is empty. Return JSON with one tool.'},
-        {role:'user',content:'Available: first_available, prepare_invitation'},
-        {role:'assistant',content:'{"tool":"first_available"}'},
-        {role:'user',content:'Available: prepare_invitation'},
-        {role:'assistant',content:'{"tool":"prepare_invitation"}'},
-        {role:'user',content:'Available: '+(names.join(', ') || '(empty)')}
+        {role:'system',content:'Call a tool from the available list. Choose first_available first if it is available. If only prepare_invitation is available, choose prepare_invitation. If empty, choose finish.'},
+        {role:'user',content:'Available tools: '+names.join(', ')+'\nWhich available tool will you call now?'}
     ];
     const schema = {type:'object',properties:{tool:{type:'string',enum:choices}},required:['tool'],additionalProperties:false};
     const start = performance.now();
@@ -44,6 +40,7 @@ async function command(input) {
         for(let i=0;i<3;i++) {
             const wire=await transport.remoteRequest(input.session,'','list_grants');
             const offers=JSON.parse(wire).offers;
+            if (!offers.length) { records.push({offers_wire:wire}); break; }
             const proposal=await choose(offers);
             const record={proposal,offers_wire:wire};
             records.push(record);

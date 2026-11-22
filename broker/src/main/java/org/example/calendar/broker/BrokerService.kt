@@ -35,6 +35,7 @@ class BrokerService : Service() {
                 }
                 sst.call("listen")
                 listening=true
+                ServicePolicy.get(this).recoverOfficeLease()
             }
         }
     }

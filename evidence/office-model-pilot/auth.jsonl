@@ -1,0 +1,8 @@
+{"case":"model-schedule","event":97,"request":"policy","peer":"cal.assistant","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"model-schedule","event":98,"request":"policy","peer":"cal.assistant","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"model-schedule","event":100,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"model-schedule","event":101,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"model-both","event":111,"request":"policy","peer":"cal.assistant","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"model-both","event":112,"request":"policy","peer":"cal.assistant","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"model-both","event":114,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"model-both","event":115,"request":"key lookup","peer":"cal.broker","decision":"issued"}

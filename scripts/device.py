@@ -63,9 +63,10 @@ class Device:
             self.write(pkg,"identity.json",json.dumps(identity).encode())
             for name,src in [("cipher","CipherKey"),("mac","MacKey")]:
                 self.write(pkg,name+".key",(keys/(group+src+".key")).read_bytes())
-            if role=="assistant" and (LOCAL/"model/model_qint8_arm64.onnx").exists():
+            model_dir=ROOT/".local/model"
+            if role=="assistant" and (model_dir/"model_qint8_arm64.onnx").exists():
                 for name in ("model_qint8_arm64.onnx","vocab.txt"):
-                    self.write(pkg,name,(LOCAL/"model"/name).read_bytes())
+                    self.write(pkg,name,(model_dir/name).read_bytes())
         for perm in ("READ_CALENDAR","WRITE_CALENDAR"):
             self.command("shell","pm","grant",PREFIX+"broker","android.permission."+perm)
     def identities(self):
