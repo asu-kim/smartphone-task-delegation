@@ -1,0 +1,74 @@
+{
+  "avd": "Pixel_10_Pro_XL",
+  "abi": "arm64-v8a",
+  "identities": [
+    {
+      "package": "org.example.calendar.assistant",
+      "uid": 10232,
+      "principal": "cal.assistant",
+      "read_calendar": false,
+      "write_calendar": false
+    },
+    {
+      "package": "org.example.calendar.helper",
+      "uid": 10233,
+      "principal": "cal.helper",
+      "read_calendar": false,
+      "write_calendar": false
+    },
+    {
+      "package": "org.example.calendar.broker",
+      "uid": 10234,
+      "principal": "cal.broker",
+      "read_calendar": true,
+      "write_calendar": true
+    }
+  ],
+  "screens": [
+    {
+      "package": "org.example.calendar.broker",
+      "action": "tap",
+      "text": "Prepare demo calendar"
+    },
+    {
+      "package": "org.example.calendar.broker",
+      "action": "observe",
+      "text": "Verified \u00b7 10:00 busy \u00b7 11:00 free \u00b7 14:00 busy"
+    },
+    {
+      "package": "org.example.calendar.broker",
+      "action": "tap",
+      "text": "Open scheduling assistant"
+    },
+    {
+      "package": "org.example.calendar.assistant",
+      "action": "tap",
+      "text": "Review meeting times"
+    },
+    {
+      "package": "org.example.calendar.broker",
+      "action": "tap",
+      "text": "Approve one use"
+    },
+    {
+      "package": "org.example.calendar.assistant",
+      "action": "observe",
+      "text": "Owner approved three meeting times. Ready to delegate."
+    },
+    {
+      "package": "org.example.calendar.assistant",
+      "action": "tap",
+      "text": "Delegate to helper"
+    },
+    {
+      "package": "org.example.calendar.helper",
+      "action": "tap",
+      "text": "Receive selected slot"
+    },
+    {
+      "package": "org.example.calendar.helper",
+      "action": "observe",
+      "text": "Slot received \u00b7 11:00 UTC"
+    }
+  ]
+}

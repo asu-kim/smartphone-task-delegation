@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.example.calendar.broker'
+    compileSdk = 37
+    defaultConfig {
+        applicationId 'org.example.calendar.broker'
+        minSdk = 29
+        targetSdk = 35
+        versionCode = 1
+        versionName = '1.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildTypes {
+        benchmark { initWith(debug); matchingFallbacks = ['debug'] }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation project(':common') }
+android.sourceSets.debug.kotlin.srcDir 'src/protected/java'
+android.sourceSets.release.kotlin.srcDir 'src/protected/java'
+dependencies { testImplementation 'junit:junit:4.13.2' }

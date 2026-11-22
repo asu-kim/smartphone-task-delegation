@@ -1,0 +1,13 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'org.example.calendar'
+    compileSdk = 37
+    defaultConfig { minSdk = 29 }
+    buildFeatures { aidl = true }
+    sourceSets.main.assets.srcDir(rootProject.file('.local/assets'))
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'com.caoccao.javet:javet-node-android:6.0.2'
+    testImplementation 'junit:junit:4.13.2'
+}

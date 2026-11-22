@@ -1,0 +1,120 @@
+diff --git a/auth/auth-server/src/main/java/org/iot/auth/AuthServer.java b/auth/auth-server/src/main/java/org/iot/auth/AuthServer.java
+index 9b35e4f..ac2e1f1 100644
+--- a/auth/auth-server/src/main/java/org/iot/auth/AuthServer.java
++++ b/auth/auth-server/src/main/java/org/iot/auth/AuthServer.java
+@@ -125,8 +125,8 @@ public class AuthServer {
+         org.eclipse.jetty.util.log.Log.setLog(new NoLogging());
+ 
+         // Init tcp server socket
+-        entityTcpPortServerSocket = new ServerSocket(properties.getEntityTcpPort());
+-        entityUdpPortServerSocket = new DatagramSocket(properties.getEntityUdpPort());
++        entityTcpPortServerSocket = new ServerSocket(properties.getEntityTcpPort(), 50, java.net.InetAddress.getLoopbackAddress());
++        entityUdpPortServerSocket = new DatagramSocket(properties.getEntityUdpPort(), java.net.InetAddress.getLoopbackAddress());
+ 
+         serverForTrustedAuths = initServerForTrustedAuths(properties, authKeyStorePassword);
+         clientForTrustedAuths = initClientForTrustedAuths(properties, authKeyStorePassword);
+@@ -811,6 +811,7 @@ public class AuthServer {
+         ServerConnector connector = new ServerConnector(serverForTrustedAuths,
+                 new SslConnectionFactory(sslContextFactory, "http/1.1"), new HttpConnectionFactory(httpConfig));
+ 
++        connector.setHost("127.0.0.1");
+         connector.setPort(properties.getTrustedAuthPort());
+ 
+         // Idle time out for keep alive connections
+@@ -899,6 +900,7 @@ public class AuthServer {
+         //new SSL
+         ServerConnector connector = new ServerConnector(serverForContextualCallbacks, new HttpConnectionFactory(httpConfig));
+ 
++        connector.setHost("127.0.0.1");
+         connector.setPort(properties.getTrustedAuthPort());
+ 
+         // Idle time out for keep alive connections
+diff --git a/auth/library/pom.xml b/auth/library/pom.xml
+index d9d93b7..e37928a 100644
+--- a/auth/library/pom.xml
++++ b/auth/library/pom.xml
+@@ -53,12 +53,12 @@
+         <dependency>
+             <groupId>org.slf4j</groupId>
+             <artifactId>slf4j-api</artifactId>
+-            <version>RELEASE</version>
++            <version>1.7.36</version>
+         </dependency>
+         <dependency>
+             <groupId>org.slf4j</groupId>
+             <artifactId>slf4j-simple</artifactId>
+-            <version>RELEASE</version>
++            <version>1.7.36</version>
+         </dependency>
+         <dependency>
+             <groupId>ch.qos.logback</groupId>
+@@ -67,7 +67,7 @@
+         <dependency>
+             <groupId>com.googlecode.json-simple</groupId>
+             <artifactId>json-simple</artifactId>
+-            <version>RELEASE</version>
++            <version>1.1.1</version>
+         </dependency>
+         <dependency>
+             <groupId>org.xerial</groupId>
+diff --git a/auth/pom.xml b/auth/pom.xml
+index e1d0eb2..7381b66 100644
+--- a/auth/pom.xml
++++ b/auth/pom.xml
+@@ -38,12 +38,12 @@
+             <dependency>
+                 <groupId>org.slf4j</groupId>
+                 <artifactId>slf4j-api</artifactId>
+-                <version>RELEASE</version>
++                <version>1.7.36</version>
+             </dependency>
+             <dependency>
+                 <groupId>org.slf4j</groupId>
+                 <artifactId>slf4j-simple</artifactId>
+-                <version>RELEASE</version>
++                <version>1.7.36</version>
+             </dependency>
+             <dependency>
+                 <groupId>ch.qos.logback</groupId>
+@@ -53,12 +53,12 @@
+             <dependency>
+                 <groupId>com.googlecode.json-simple</groupId>
+                 <artifactId>json-simple</artifactId>
+-                <version>RELEASE</version>
++                <version>1.1.1</version>
+             </dependency>
+             <dependency>
+                 <groupId>org.xerial</groupId>
+                 <artifactId>sqlite-jdbc</artifactId>
+-                <version>RELEASE</version>
++                <version>3.53.4.0</version>
+             </dependency>
+             <dependency>
+                 <groupId>org.eclipse.jetty</groupId>
+diff --git a/entity/node/accessors/node_modules/iotAuthService.js b/entity/node/accessors/node_modules/iotAuthService.js
+index d73f565..9b89df7 100644
+--- a/entity/node/accessors/node_modules/iotAuthService.js
++++ b/entity/node/accessors/node_modules/iotAuthService.js
+@@ -1223,6 +1223,9 @@ function sendPrivilegeReqHelper(helperOptions, helperEventHandlers, options, pri
+ 
+         var decBuf = common.symmetricDecryptAuthenticate(helperOptions.payload, options.permanentDistKey, options.distributionCryptoSpec);
+         var privilegeResp = parsePrivilegeResp(decBuf);
++        if (!helperOptions.myNonce.equals(privilegeResp.replyNonce)) {
++            return {success: false, error: "privilege reply nonce mismatch"};
++        }
+         eventHandlers.onPrivilege(privilegeResp);
+         privilegeRespHandler(privilegeResp);
+     }
+diff --git a/entity/node/accessors/node_modules/iotSecureServer.js b/entity/node/accessors/node_modules/iotSecureServer.js
+index 7ecad93..0bf0fea 100644
+--- a/entity/node/accessors/node_modules/iotSecureServer.js
++++ b/entity/node/accessors/node_modules/iotSecureServer.js
+@@ -347,7 +347,7 @@ exports.initializeSecureServerOnTCP = function(options, eventHandlers) {
+     entityServer.on('error', function(message) {
+         eventHandlers.onServerError(message);
+     });
+-    entityServer.listen(options.serverPort, eventHandlers.onServerListening);
++    entityServer.listen(options.serverPort, "127.0.0.1", eventHandlers.onServerListening);
+ }
+ 
+ exports.initializeSecureServerOnUDP = function(options, eventHandlers) {

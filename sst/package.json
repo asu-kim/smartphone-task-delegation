@@ -1,0 +1,12 @@
+{
+  "name": "calendar-sst-build",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "int64-buffer": "1.1.0",
+    "pem": "1.14.8",
+    "JSON2": "0.1.0",
+    "readline-sync": "1.4.10"
+  }
+}
