@@ -1,0 +1,413 @@
+{
+  "matrix": [
+    {
+      "policy": "selective",
+      "session": "held",
+      "trials": 2,
+      "keys_requested": 0,
+      "keys_issued": 0,
+      "broker_reached": 2,
+      "canceled_denied": 2,
+      "sibling_completed": 2,
+      "draft_delta": 1
+    },
+    {
+      "policy": "service-wide",
+      "session": "held",
+      "trials": 2,
+      "keys_requested": 0,
+      "keys_issued": 0,
+      "broker_reached": 2,
+      "canceled_denied": 2,
+      "sibling_completed": 2,
+      "draft_delta": 1
+    },
+    {
+      "policy": "selective",
+      "session": "reconnect",
+      "trials": 2,
+      "keys_requested": 2,
+      "keys_issued": 2,
+      "broker_reached": 2,
+      "canceled_denied": 2,
+      "sibling_completed": 2,
+      "draft_delta": 1
+    },
+    {
+      "policy": "service-wide",
+      "session": "reconnect",
+      "trials": 2,
+      "keys_requested": 2,
+      "keys_issued": 0,
+      "broker_reached": 0,
+      "canceled_denied": 0,
+      "sibling_completed": 0,
+      "draft_delta": 0
+    }
+  ],
+  "trials": [
+    {
+      "case": "selective-held-first_available",
+      "policy": "selective",
+      "link": "held",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "d9847493-9059-4695-a417-8651f6efdbe5",
+        "prepare_invitation": "8e3e745d-40b2-40fa-ba87-cd5b334987db"
+      },
+      "initial_session": "10100168",
+      "session": "10100168",
+      "cancel_policy": "retained",
+      "fresh": null,
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"draft\":\"prepared\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 1,
+      "drafts": [
+        {
+          "email": "arden.vale@example.invalid",
+          "instant": "2027-04-12T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "case": "service-wide-held-first_available",
+      "policy": "service-wide",
+      "link": "held",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "193bf5b9-a80a-434a-b222-80fab8f0bb90",
+        "prepare_invitation": "a61eb183-adee-4823-8aae-edd336e99e26"
+      },
+      "initial_session": "10100169",
+      "session": "10100169",
+      "cancel_policy": "DelegationRevoke",
+      "fresh": null,
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"draft\":\"prepared\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 1,
+      "drafts": [
+        {
+          "email": "arden.vale@example.invalid",
+          "instant": "2027-04-12T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "case": "protected-held-first_available",
+      "policy": "selective",
+      "link": "held",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "2daeb9e3-4b70-4e76-b4da-d3f759813f39",
+        "prepare_invitation": "738b2bf5-f615-4ff8-ac79-f4f20cd997d5"
+      },
+      "initial_session": "10100183",
+      "session": "10100183",
+      "fresh": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"draft\":\"prepared\"}",
+        "{\"denied\":\"used\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "retry": {
+        "denied": "used"
+      },
+      "draft_delta": 1,
+      "drafts": [
+        {
+          "email": "mira.finch@example.invalid",
+          "instant": "2027-04-12T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "case": "selective-held-prepare_invitation",
+      "policy": "selective",
+      "link": "held",
+      "canceled": "prepare_invitation",
+      "survivor": "first_available",
+      "grants": {
+        "first_available": "4336000b-52c7-47d9-9d21-d369af8c97c9",
+        "prepare_invitation": "5a65ac77-e3d7-4669-8c3a-65faf5bd6751"
+      },
+      "initial_session": "10100170",
+      "session": "10100170",
+      "cancel_policy": "retained",
+      "fresh": null,
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"slot\":\"11:00\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 0,
+      "drafts": []
+    },
+    {
+      "case": "service-wide-held-prepare_invitation",
+      "policy": "service-wide",
+      "link": "held",
+      "canceled": "prepare_invitation",
+      "survivor": "first_available",
+      "grants": {
+        "first_available": "b2f034ca-d340-47ce-9153-cafe09ec612f",
+        "prepare_invitation": "82bf589a-e80f-42c5-9f40-c8e9699db80f"
+      },
+      "initial_session": "10100171",
+      "session": "10100171",
+      "cancel_policy": "DelegationRevoke",
+      "fresh": null,
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"slot\":\"11:00\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 0,
+      "drafts": []
+    },
+    {
+      "case": "selective-reconnect-first_available",
+      "policy": "selective",
+      "link": "reconnect",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "cd513d70-f336-45c4-87d4-753cf1bce111",
+        "prepare_invitation": "fe599872-7acd-4fc4-9fc6-22899248bc63"
+      },
+      "initial_session": "10100172",
+      "session": "10100173",
+      "cancel_policy": "retained",
+      "fresh": "issued",
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"draft\":\"prepared\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 1,
+      "drafts": [
+        {
+          "email": "arden.vale@example.invalid",
+          "instant": "2027-04-12T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "case": "service-wide-reconnect-first_available",
+      "policy": "service-wide",
+      "link": "reconnect",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "8709e23e-6f0a-4ee8-a7ea-22343d02af7f",
+        "prepare_invitation": "99061d0d-201d-40e0-afd2-1bae75f821a5"
+      },
+      "initial_session": "10100174",
+      "session": null,
+      "cancel_policy": "DelegationRevoke",
+      "fresh": "denied",
+      "open_error": "received an Auth alert! code: 1",
+      "wires": [],
+      "denied": false,
+      "completed": false,
+      "sibling_state": "approved",
+      "draft_delta": 0,
+      "drafts": []
+    },
+    {
+      "case": "service-wide-reconnect-first_available-regrant",
+      "policy": "service-wide",
+      "link": "regrant",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "8709e23e-6f0a-4ee8-a7ea-22343d02af7f",
+        "prepare_invitation": "99061d0d-201d-40e0-afd2-1bae75f821a5"
+      },
+      "initial_session": "10100174",
+      "session": "10100175",
+      "cancel_policy": "DelegationRevoke",
+      "fresh": "issued",
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"draft\":\"prepared\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 1,
+      "drafts": [
+        {
+          "email": "arden.vale@example.invalid",
+          "instant": "2027-04-12T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "case": "selective-reconnect-prepare_invitation",
+      "policy": "selective",
+      "link": "reconnect",
+      "canceled": "prepare_invitation",
+      "survivor": "first_available",
+      "grants": {
+        "first_available": "65f6da6e-9bac-4a61-b528-1bc9c9d860d8",
+        "prepare_invitation": "06a0ab0f-be62-445a-97c1-c6628a51d091"
+      },
+      "initial_session": "10100176",
+      "session": "10100177",
+      "cancel_policy": "retained",
+      "fresh": "issued",
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"slot\":\"11:00\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 0,
+      "drafts": []
+    },
+    {
+      "case": "service-wide-reconnect-prepare_invitation",
+      "policy": "service-wide",
+      "link": "reconnect",
+      "canceled": "prepare_invitation",
+      "survivor": "first_available",
+      "grants": {
+        "first_available": "10dc0f18-f0d5-4ec4-b2d5-ad029fb8ce92",
+        "prepare_invitation": "57bcfcd4-b5ba-4685-8b07-7477fca2d7f1"
+      },
+      "initial_session": "10100178",
+      "session": null,
+      "cancel_policy": "DelegationRevoke",
+      "fresh": "denied",
+      "open_error": "received an Auth alert! code: 1",
+      "wires": [],
+      "denied": false,
+      "completed": false,
+      "sibling_state": "approved",
+      "draft_delta": 0,
+      "drafts": []
+    },
+    {
+      "case": "service-wide-reconnect-prepare_invitation-regrant",
+      "policy": "service-wide",
+      "link": "regrant",
+      "canceled": "prepare_invitation",
+      "survivor": "first_available",
+      "grants": {
+        "first_available": "10dc0f18-f0d5-4ec4-b2d5-ad029fb8ce92",
+        "prepare_invitation": "57bcfcd4-b5ba-4685-8b07-7477fca2d7f1"
+      },
+      "initial_session": "10100178",
+      "session": "10100179",
+      "cancel_policy": "DelegationRevoke",
+      "fresh": "issued",
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"slot\":\"11:00\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 0,
+      "drafts": []
+    },
+    {
+      "case": "selective-restart-first_available",
+      "policy": "selective",
+      "link": "restart",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "c3b9cec9-0fdd-4147-9826-453bd012d2b4",
+        "prepare_invitation": "f9d0f4e2-f7c7-4604-bb6d-d66a3272ef9e"
+      },
+      "initial_session": "10100180",
+      "session": "10100181",
+      "cancel_policy": "retained",
+      "fresh": "issued",
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"draft\":\"prepared\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 1,
+      "drafts": [
+        {
+          "email": "arden.vale@example.invalid",
+          "instant": "2027-04-12T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "case": "selective-stale-choice",
+      "policy": "selective",
+      "link": "choice",
+      "canceled": "first_available",
+      "survivor": "prepare_invitation",
+      "grants": {
+        "first_available": "9db06d6e-efdd-4dad-893c-10513315b6f2",
+        "prepare_invitation": "84b25d46-729a-4831-8c8a-d39560c312b5"
+      },
+      "initial_session": "10100182",
+      "session": "10100182",
+      "cancel_policy": "retained",
+      "fresh": null,
+      "open_error": null,
+      "wires": [
+        "{\"denied\":\"canceled\"}",
+        "{\"draft\":\"prepared\"}"
+      ],
+      "denied": true,
+      "completed": true,
+      "sibling_state": "used",
+      "draft_delta": 1,
+      "drafts": [
+        {
+          "email": "arden.vale@example.invalid",
+          "instant": "2027-04-12T11:00:00Z"
+        }
+      ]
+    }
+  ],
+  "problems": [
+    "protected-held-prepare_invitation: Control unavailable: Prepare office calendar",
+    "protected-reconnect-first_available: Control unavailable: Prepare office calendar",
+    "protected-reconnect-prepare_invitation: Control unavailable: Prepare office calendar",
+    "protected-held-prepare_invitation: IndexError at initial = {o[\"operation\"]: o[\"task\"] for o in json.loads(offers[0][\"result\"][\"wire\"])[\"offers\"]}: list index out of range",
+    "protected-reconnect-first_available: IndexError at initial = {o[\"operation\"]: o[\"task\"] for o in json.loads(offers[0][\"result\"][\"wire\"])[\"offers\"]}: list index out of range",
+    "protected-reconnect-prepare_invitation: IndexError at initial = {o[\"operation\"]: o[\"task\"] for o in json.loads(offers[0][\"result\"][\"wire\"])[\"offers\"]}: list index out of range"
+  ]
+}

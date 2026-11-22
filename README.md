@@ -24,6 +24,17 @@ Each of eight benchmark trials seeds the calendar and creates two new grants for
 
 The command then force-stops and relaunches the broker in one selective trial, runs a controlled edge-model choice before cancellation in another, reinstalls the protected debug APK, and repeats the selective matrix through owner controls. The read-only protected verifier uses the broker UID. Each manifest identifies the tested sources and hashes its raw streams.
 
+The recorded matrix used one trial per cancellation direction per cell. Both policies completed the surviving task on the held session (2/2 each). On forced reconnect the selective arm completed 2/2. Service-wide withdrawal completed 0/2 because Auth denied both fresh-key requests while both siblings were still locally approved. Two separate service regrants restored access to those original siblings. The force-stop trial required an explicit activity relaunch and listener bind. In the stale-choice trial the broker denied the model-selected scheduling request and committed the surviving draft. All four selective trials on the protected APK completed their siblings. [Raw evidence and manifests](evidence/paired-api37/) · [Generated comparison](evidence/paired-api37/results/comparison.csv)
+
+Regenerate all counts, exact per-trial replies and database effects without a device or credentials.
+
+```sh
+python3 scripts/paired_results.py evidence/paired-api37 .local/recomputed-paired
+diff -ru evidence/paired-api37/results .local/recomputed-paired
+```
+
+The first attempt completed the benchmark matrix, restart, model choice, explicit regrants and one protected case. Three later protected cases stopped before approval because Android brought the assistant activity to the front. The full repeat started each protected case with a fresh activity stack. The first attempt's raw files and verifier failure are retained separately under [attempts/01](evidence/paired-api37/attempts/01/). Its trials are excluded from the primary counts.
+
 The protected APK has a separate screen-driven check. After the full run, the following command uses the actual owner controls, checks that a selected-email preview is denied, cancels scheduling and redeems the invitation over the held SST session. A read-only Java verifier runs under the broker UID on the emulator. It queries the draft count and the row for this synthetic task. [Protected APK observation](evidence/office-protected/observed.json)
 
 ```sh

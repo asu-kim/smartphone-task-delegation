@@ -1,0 +1,22 @@
+{
+  "git_head": "ff31ad6f5e61898e0731ec99d9b4a966a073d4bd",
+  "measurement_source_dirty": false,
+  "source_sha256": "37b977e9f3bb5160bda8041ab4006a5eecfc4ad5ee35c5123ca3ad0bb10949c5",
+  "variant": "protected debug",
+  "started_utc": "2026-11-22T16:11:50.454895+00:00",
+  "finished_utc": "2026-11-22T16:13:49.408160+00:00",
+  "device": {
+    "avd": "Pixel_10_Pro_XL",
+    "api": "37",
+    "abi": "arm64-v8a"
+  },
+  "broker_apk_sha256": "c5eb63ae1de5d8f9efa21a81a0c25548467f30aadaa7f03be8cc1eb305043813",
+  "reader_sha256": "d15786a106eb8741d746d163ff7f00ea9a76bb365c4f5e37bf3913a6ea6f2880",
+  "evidence_sha256": {
+    "auth.jsonl": "970dc107567b0d874f5975b2e1540edb620ca6f83584a86e20fc197367ee3630",
+    "database.jsonl": "02091ed642dde42a85b09c31eea6e411049f6209b9c456830bd0c965c398ded9",
+    "edge.jsonl": "9802f7345093d98397e00ded14de6d1f71eb5e3acae0f0de347f41d4d56b0a67",
+    "errors.jsonl": "6b102b7eb1cd524821f70cac69bdf64fc5c1d56cdcd4e70b85e0f77fb4946ec5",
+    "owner.jsonl": "ebe06b1453e6f083fd6460fe8f966567e611afa6428cc3a804fb44b1f198f679"
+  }
+}

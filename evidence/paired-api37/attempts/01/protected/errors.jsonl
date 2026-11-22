@@ -1,0 +1,3 @@
+{"case":"protected-held-prepare_invitation","event":26,"message":"Control unavailable: Prepare office calendar"}
+{"case":"protected-reconnect-first_available","event":27,"message":"Control unavailable: Prepare office calendar"}
+{"case":"protected-reconnect-prepare_invitation","event":28,"message":"Control unavailable: Prepare office calendar"}

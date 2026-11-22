@@ -1,0 +1,2 @@
+{"case":"selective-restart-first_available","event":285,"action":"am force-stop","package":"org.example.calendar.broker","pid_before":"29618","pid_after_stop":""}
+{"case":"selective-restart-first_available","event":287,"action":"am start -W BrokerActivity and assistant bind/ready","pid_after_start":"30874"}
