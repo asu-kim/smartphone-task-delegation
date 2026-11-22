@@ -6,6 +6,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 object Interface {
+    fun completed(ctx: Context, entity: String, key: String, task: String, operation: String, phase: String, wire: String) {
+        if (entity !in listOf("cal.office","cal.visitor")) return
+        val decision = JSONObject().put("entity",entity).put("session",key).put("task",task)
+            .put("operation",operation).put("phase",phase).put("wire",wire)
+        java.io.File(ctx.filesDir,"office-decisions.jsonl").appendText(decision.toString()+"\n")
+    }
     fun received(ctx: Context, entity: String, key: String, task: String, operation: String, phase: String) {
         if(entity !in listOf("cal.office","cal.visitor")) return
         val received=JSONObject().put("entity",entity).put("session",key).put("task",task)

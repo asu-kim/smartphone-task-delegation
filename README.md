@@ -12,6 +12,18 @@ With the API 37 ARM64 research AVD named `Pixel_10_Pro_XL` running, use the foll
 
 The command creates a new directory under `.local/office/runs/`. A first argument can specify a new output directory. Source, APK and evidence digests, runtime pins and host placement are in the manifest. The approved office candidates are on April 12, 2027 UTC. The fixed invitation time is 11:00 UTC on that date. Instrumentation seeds two synthetic contacts under its fixture identity. The installed broker uses the API 37 picker and has no address-book permission.
 
+### Paired policy comparison
+
+Run the following from this checkout on the same named AVD. Supply a new output directory for each capture.
+
+```sh
+./scripts/run-office-study.sh --paired .local/office/runs/paired-repeat
+```
+
+Each of eight benchmark trials seeds the calendar and creates two new grants for `cal.office`. The benchmark-only service-wide control commits the ordinary local cancellation and calls the same SST withdrawal operation used when the final grant ends. The selective policy retains the original service policy while a sibling is live. Each trial either holds its initial SST session or closes it and requests a fresh key. Read-only queries record the sibling's state and deadline, the total draft delta, and the invitation row. A separately labeled regrant can restore access to a still-live grant after measurement. Captures retain the Auth acknowledgments and key decisions, broker arrivals and committed replies, and exact decrypted edge replies.
+
+The command then force-stops and relaunches the broker in one selective trial, runs a controlled edge-model choice before cancellation in another, reinstalls the protected debug APK, and repeats the selective matrix through owner controls. The read-only protected verifier uses the broker UID. Each manifest identifies the tested sources and hashes its raw streams.
+
 The protected APK has a separate screen-driven check. After the full run, the following command uses the actual owner controls, checks that a selected-email preview is denied, cancels scheduling and redeems the invitation over the held SST session. A read-only Java verifier runs under the broker UID on the emulator. It queries the draft count and the row for this synthetic task. [Protected APK observation](evidence/office-protected/observed.json)
 
 ```sh

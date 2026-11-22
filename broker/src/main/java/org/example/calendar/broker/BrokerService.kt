@@ -29,6 +29,7 @@ class BrokerService : Service() {
                 val sst=Sst.get(this)
                 sst.release={ entity,key,task,ticket,order,operation,phase ->
                     val result=tasks.release(entity,key,task,ticket,order,operation,phase)
+                    Interface.completed(this,entity,key,task,operation,phase,result)
                     if(entity=="cal.office" && phase=="commit" && operation!="list_grants" &&
                         !org.json.JSONObject(result).has("denied")) ServicePolicy.get(this).settle(entity)
                     result

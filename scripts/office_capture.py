@@ -224,6 +224,7 @@ class Study:
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("output",type=Path)
+    parser.add_argument("--paired",action="store_true",help="Run the policy matrix, process restart and stale model choice")
     parser.add_argument("--sections",nargs="+",default=["controls","ordering","disclosure","inference"],
                         choices=["controls","ordering","disclosure","inference"])
     args=parser.parse_args()
@@ -232,36 +233,43 @@ def main():
     out.mkdir(parents=True,exist_ok=False)
     d=Device()
     d.command("install","-r","-t",str(next((ROOT/"assistant/build/outputs/apk/androidTest/benchmark").glob("*.apk"))))
-    log="files/office-requests.jsonl"
-    def broker_requests():
+    def broker_rows(name):
+        log="files/"+name
         value=d.command("shell","run-as",PREFIX+"broker","sh","-c",f"'if test -f {log}; then cat {log}; fi'",capture_output=True,text=True)
         return value.stdout.splitlines()
-    begin=len(broker_requests())
+    logs={"broker-requests.jsonl":"office-requests.jsonl"}
+    if args.paired: logs["broker-decisions.jsonl"]="office-decisions.jsonl"
+    begin={name:len(broker_rows(name)) for name in logs.values()}
     rec=Recording(out)
     start_digest=source_digest()
     commit=source_commit(start_digest)
     start=datetime.datetime.now(datetime.timezone.utc).isoformat()
     with contextlib.ExitStack() as stack:
-        if "inference" in args.sections: stack.enter_context(models(d))
+        if not args.paired and "inference" in args.sections: stack.enter_context(models(d))
         port=stack.enter_context(forwarding(d,24980))
         phone=Phone(d); stack.callback(phone.close)
         office=Edge("office",port); stack.callback(office.close)
         visitor=Edge("visitor",port); stack.callback(visitor.close)
         study=Study(rec,phone,office,visitor)
         try:
-            for section in args.sections: getattr(study,section)()
+            if args.paired:
+                import paired_capture
+                paired_capture.run(study,d)
+            else:
+                for section in args.sections: getattr(study,section)()
         finally:
             rec.trace()
             rec.auth.close()
-            lines=broker_requests()[begin:]
-            (out/"broker-requests.jsonl").write_text("".join(line+"\n" for line in lines))
+            for dest,name in logs.items():
+                lines=broker_rows(name)[begin[name]:]
+                (out/dest).write_text("".join(line+"\n" for line in lines))
     assert start_digest==source_digest()
     modelspec=dict(android_model="Qwen/Qwen2.5-0.5B-Instruct",mac_model="HuggingFaceTB/SmolLM2-360M-Instruct",format="Q4_K_M GGUF",runtime="llama.cpp b12617",
         mac_model_sha256=sha(LOCAL/"models/smollm2.gguf"),android_model_sha256=sha(LOCAL/"models/qwen.gguf"),android_binary_sha256=sha(LOCAL/"models/android/llama-server"),
         mac_binary_sha256=sha(LOCAL/"models/macos/llama-server"),generation={"temperature":0,"seed":7,"max_tokens":32},
-        placement=["separate emulator loopback process called by the Android assistant","separate Mac loopback process called by the office client"]) if "inference" in args.sections else None
+        placement=["separate emulator loopback process","separate Mac loopback process called by the office client"]) if args.paired or "inference" in args.sections else None
     spec=dict(**commit,source_sha256=start_digest,started_utc=start,finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        sections=args.sections,fixture={"date_utc":"2027-04-12","candidate_times":["10:00","11:00","14:00"],"minutes":30,
+        sections=["paired","restart","stale-choice"] if args.paired else args.sections,fixture={"date_utc":"2027-04-12","candidate_times":["10:00","11:00","14:00"],"minutes":30,
         "contacts":NAMES,"fixed_invitation_time":TIME},model=modelspec,host=dict(system=platform.system(),machine=platform.machine(),
         os_version=platform.mac_ver()[0],processes=["Java SST Auth","Node office principal","Node alternative principal"]),
         device=dict(avd=d.avd,api=d.prop("ro.build.version.sdk"),abi=d.prop("ro.product.cpu.abi"),fingerprint=d.prop("ro.build.fingerprint")),

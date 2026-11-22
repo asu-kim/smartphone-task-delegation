@@ -19,6 +19,23 @@ class FixtureService : Service() {
     override fun onBind(intent: Intent) = object : IFixture.Stub() {
         override fun configure(mask: Int, mode: String, ttlMillis: Long) = seed(mask,mode,ttlMillis,false)
         override fun officeFixture(mask: Int, mode: String, ttlMillis: Long) = seed(mask,mode,ttlMillis,true)
+        override fun withdrawOfficePolicy(canceled: String, sibling: String): String {
+            checkCaller()
+            val tasks = Tasks.get(this@FixtureService)
+            check(tasks.status(canceled) == "canceled" && tasks.status(sibling) == "approved")
+            return ServicePolicy.get(this@FixtureService).withdrawPolicy("cal.office")
+        }
+        override fun grantSnapshot(task: String): String {
+            checkCaller()
+            SQLiteDatabase.openDatabase(getDatabasePath("approvals.db").path,null,SQLiteDatabase.OPEN_READONLY).use { db ->
+                db.rawQuery("SELECT recipient,operation,slots,expiry,state FROM tasks WHERE id=?",arrayOf(task)).use { row ->
+                    check(row.moveToFirst())
+                    return JSONObject().put("recipient",row.getString(0)).put("operation",row.getString(1))
+                        .put("slots",row.getString(2)).put("expiry",row.getLong(3)).put("state",row.getString(4))
+                        .put("checked_ms",System.currentTimeMillis()).toString()
+                }
+            }
+        }
         override fun barrier(command: String,task: String): String {
             checkCaller()
             when(command) {

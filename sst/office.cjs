@@ -35,6 +35,13 @@ async function command(input) {
         const wire=await transport.remoteRequest(input.session,input.task,input.operation,input.phase || 'commit');
         return {wire,elapsed_ms:performance.now()-start};
     }
+    case 'choose': {
+        const offers_wire=await transport.remoteRequest(input.session,'','list_grants');
+        const offers=JSON.parse(offers_wire).offers;
+        const proposal=await choose(offers);
+        const selected=offers.find(item=>item.operation===proposal.operation);
+        return {offers_wire,proposal,arguments:selected || null};
+    }
     case 'model': {
         const records=[];
         for(let i=0;i<3;i++) {

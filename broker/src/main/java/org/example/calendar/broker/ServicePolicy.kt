@@ -66,10 +66,16 @@ class ServicePolicy private constructor(private val context: Context) {
             save(peer,"granted",until)
             return ack
         }
-        if (state == "idle") return "idle"
+        return withdrawPolicy(peer)
+    }
+    // The benchmark fixture also invokes this same Auth operation after local cancellation.
+    // The protected entry point above always retains the policy for a live task.
+    @Synchronized internal fun withdrawPolicy(peer: String): String {
+        if (status(peer) == "idle") return "idle"
+        val end = prefs.getLong("$peer.end",0)
         save(peer,"revoke pending",end)
         try {
-            val ack = request("DelegationRevoke",group,1)
+            val ack = request("DelegationRevoke",subject(peer),1)
             save(peer,"idle",0)
             return ack
         } catch (e: Exception) {

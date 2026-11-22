@@ -3,6 +3,7 @@ import android.content.Context
 import org.json.JSONObject
 
 object Interface {
+    fun completed(ctx: Context, entity: String, key: String, task: String, operation: String, phase: String, wire: String) {}
     fun received(ctx: Context, entity: String, key: String, task: String, operation: String, phase: String) {}
     fun beforeRequest(task: String) {}
     fun beforeCancel(task: String) {}

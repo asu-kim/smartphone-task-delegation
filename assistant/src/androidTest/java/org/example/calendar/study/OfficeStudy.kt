@@ -120,7 +120,16 @@ class OfficeStudy(private val runner: Instrumentation) {
                 for(op in calls) approvals.put(JSONObject().put("operation",op).put("task",approveShown(op,"Arden Vale")))
                 result.put("raw",raw).put("inference_ms",activity.inferenceMillis).put("approvals",approvals).put("calls",JSONArray(calls))
             }
-            "cancel" -> { val (state,policy)=agent.withdraw(task); result.put("state",state).put("policy",policy) }
+            "cancel" -> {
+                val state = agent.cancelLocal(task)
+                val policy = if (input.optString("policy") == "service-wide")
+                    fixture { it.withdrawOfficePolicy(task,input.getString("sibling")) }
+                else agent.revoke(agent.records().getValue(task).getString("recipient"))
+                result.put("state",state).put("policy",policy)
+            }
+            "snapshot" -> return JSONObject(fixture { it.grantSnapshot(task) })
+            "regrant" -> result.put("policy",agent.grant(task))
+            "listen" -> { ctx.withBroker { it.ready() }; result.put("ready",true) }
             "retry" -> result.put("policy",agent.revoke("cal.office"))
             "state" -> result.put("state",ctx.withBroker { it.status(task) })
             "count" -> result.put("count",fixture { it.inspect("") }.toInt())
