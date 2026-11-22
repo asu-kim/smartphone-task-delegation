@@ -41,7 +41,10 @@ def run_cell(study, device, reader, link, canceled):
     study.rec.trace()
     study.rec.case = f"protected-{link}-{canceled}"
     print(study.rec.case, flush=True)
-    device.command("shell", "am", "start", "-W", "-n", broker+"/.BrokerActivity", stdout=subprocess.DEVNULL)
+    # NEW_TASK | CLEAR_TASK opens the fixture controls even if the assistant topped the previous task.
+    # This resets the activity stack and preserves the broker's application data.
+    device.command("shell", "am", "start", "-W", "-f", "0x10008000", "-n", broker+"/.BrokerActivity",
+                   stdout=subprocess.DEVNULL)
     for package, label in [(broker, "Prepare office calendar"), (broker, "Open scheduling assistant"),
                            (assistant, "Review office scheduling"), (broker, "Approve one use"),
                            (assistant, "Review office invitation"), (broker, "Choose contact email"),
