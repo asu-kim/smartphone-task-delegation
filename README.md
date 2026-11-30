@@ -4,6 +4,25 @@ The Android broker lets the owner approve a scheduling task and a separate unsen
 
 ## Reproduce the office study
 
+### Galaxy S23 over USB (Android 13 / API 33)
+
+Install the same Mac build dependencies and SDK Platform 37 described below. Enable USB debugging on the phone, connect it with a data cable, authorize the Mac and unlock the screen. In the project directory, select the serial printed next to the USB device:
+
+```sh
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+"$ANDROID_HOME/platform-tools/adb" devices -l
+export RESEARCH_USB_SERIAL="<your USB serial>"
+./scripts/setup-demo.sh
+```
+
+Open **Calendar broker**, seed the study calendar using its on-screen control, and open **Scheduling assistant**. Keep the USB connection active for the Mac Auth service. After reconnecting USB, rerun setup to restore the reverse port mapping.
+
+For the standard automated office study, use the same terminal and keep the phone unlocked. The runner installs the benchmark apps, seeds two synthetic contacts and a local study calendar, and restores the debug apps on exit. On API 33 the broker requests a single email through Samsung Contacts. The paired protected comparison uses the API 37 emulator picker. Unset `RESEARCH_USB_SERIAL` to return to emulator selection.
+
+```sh
+./scripts/run-office-study.sh
+```
+
 ### Before the first run on an Apple-silicon Mac
 
 1. Install Android Studio and the host tools listed under [Build and dependencies](#build-and-dependencies). Open this checkout in Android Studio and complete its setup wizard if prompted.

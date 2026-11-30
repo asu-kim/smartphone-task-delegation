@@ -10,7 +10,7 @@ const clients = new Map();
 const peers = new Map();
 function init(directory, host, release) {
     const conf = JSON.parse(fs.readFileSync(directory + '/identity.json', 'utf8'));
-    cfg = {authInfo:{id:101, host, port:conf.authPort || 24970}, entityInfo:{
+    cfg = {authInfo:{id:101, host:conf.authHost || host, port:conf.authPort || 24970}, entityInfo:{
         name:conf.entity, distProtocol:'TCP', usePermanentDistKey:true, connectionTimeout:6000,
         permanentDistKey: {cipherKeyVal:fs.readFileSync(directory+'/cipher.key'),
             macKeyVal:fs.readFileSync(directory+'/mac.key'), absValidity:new Date(Date.now()+86400000)}

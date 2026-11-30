@@ -84,14 +84,16 @@ class OfficeStudy(private val runner: Instrumentation) {
         if(operation=="prepare_invitation") {
             val address=known.getValue(name)
             waitFor("open picker") { click("Choose contact email",Apps.BROKER) }
+            val picker=if(android.os.Build.VERSION.SDK_INT >= 37) "com.android.contactspicker"
+                else "com.samsung.android.app.contacts"
             waitFor("select synthetic contact") {
                 val pkg=runner.uiAutomation.rootInActiveWindow?.packageName?.toString()
-                if(pkg=="com.android.contactspicker") { lastPicker=pkg; click(name,pkg) || click(address,pkg) } else false
+                if(pkg==picker) { lastPicker=pkg; click(name,pkg) || click(address,pkg) } else false
             }
             waitFor("picker result") {
                 val root=runner.uiAutomation.rootInActiveWindow
                 if(root?.packageName?.toString()==Apps.BROKER) root.findAccessibilityNodeInfosByText(address).isNotEmpty()
-                else { for (label in listOf("Done","Allow","Select","Share","Continue")) if(click(label,"com.android.contactspicker")) break; false }
+                else { for (label in listOf("Done","Allow","Select","Share","Continue")) if(click(label,picker)) break; false }
             }
         }
         waitFor("owner approval") { click("Approve one use",Apps.BROKER) }
@@ -129,6 +131,7 @@ class OfficeStudy(private val runner: Instrumentation) {
             }
             "snapshot" -> return JSONObject(fixture { it.grantSnapshot(task) })
             "regrant" -> result.put("policy",agent.grant(task))
+            "clock" -> result.put("now",System.currentTimeMillis())
             "listen" -> { ctx.withBroker { it.ready() }; result.put("ready",true) }
             "retry" -> result.put("policy",agent.revoke("cal.office"))
             "state" -> result.put("state",ctx.withBroker { it.status(task) })

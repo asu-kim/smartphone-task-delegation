@@ -175,7 +175,8 @@ class Study:
         self.case("overlap-expiry-and-retry")
         self.fixture(); a=self.approve(SCHEDULE); s=self.session()
         self.fixture(ttl=4500); short=self.p("approve",operation=DRAFT,contact="Arden Vale")
-        time.sleep(max(0,short["expiry"]/1000-time.time()+.08))
+        remaining_ms = short["expiry"] - self.p("clock")["now"]
+        time.sleep(max(0, remaining_ms / 1000) + .08)
         self.call(s,short["task"],DRAFT,{"denied":"expired"})
         assert self.p("retry")["policy"]=="retained"
         self.call(s,a,SCHEDULE,{"slot":"11:00"}); self.drafts(short["task"]); self.finish(0)
@@ -267,15 +268,16 @@ def main():
     modelspec=dict(android_model="Qwen/Qwen2.5-0.5B-Instruct",mac_model="HuggingFaceTB/SmolLM2-360M-Instruct",format="Q4_K_M GGUF",runtime="llama.cpp b12617",
         mac_model_sha256=sha(LOCAL/"models/smollm2.gguf"),android_model_sha256=sha(LOCAL/"models/qwen.gguf"),android_binary_sha256=sha(LOCAL/"models/android/llama-server"),
         mac_binary_sha256=sha(LOCAL/"models/macos/llama-server"),generation={"temperature":0,"seed":7,"max_tokens":32},
-        placement=["separate emulator loopback process","separate Mac loopback process called by the office client"]) if args.paired or "inference" in args.sections else None
+        placement=["separate Android loopback process","separate Mac loopback process called by the office client"]) if args.paired or "inference" in args.sections else None
     spec=dict(**commit,source_sha256=start_digest,started_utc=start,finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
         sections=["paired","restart","stale-choice"] if args.paired else args.sections,fixture={"date_utc":"2027-04-12","candidate_times":["10:00","11:00","14:00"],"minutes":30,
         "contacts":NAMES,"fixed_invitation_time":TIME},model=modelspec,host=dict(system=platform.system(),machine=platform.machine(),
         os_version=platform.mac_ver()[0],processes=["Java SST Auth","Node office principal","Node alternative principal"]),
-        device=dict(avd=d.avd,api=d.prop("ro.build.version.sdk"),abi=d.prop("ro.product.cpu.abi"),fingerprint=d.prop("ro.build.fingerprint")),
+        device=dict(avd=d.avd,model=d.prop("ro.product.model"),api=d.prop("ro.build.version.sdk"),abi=d.prop("ro.product.cpu.abi"),fingerprint=d.prop("ro.build.fingerprint")),
         android_identities=d.identities(),sst=dict(revision="9831f2c044f5b63a93c20fab59f1e7fa4ed48c13",version="2.1.0",
         peers=["cal.office","cal.visitor"],subject_group="Office",service_group="Schedule",config_sha256=sha(LOCAL/"calendar.graph"),
-        route="adb forward to emulator loopback; Auth at 10.0.2.2:25970"),
+        route=("adb forward to phone loopback; Auth via adb reverse tcp:25970" if d.usb else
+               "adb forward to emulator loopback; Auth at 10.0.2.2:25970")),
         apk_sha256={role:sha(ROOT/role/"build/outputs/apk/benchmark"/(role+"-benchmark.apk")) for role in ("assistant","helper","broker")},
         instrumentation_sha256=sha(next((ROOT/"assistant/build/outputs/apk/androidTest/benchmark").glob("*.apk"))),
         evidence_sha256={f.name:sha(f) for f in sorted(out.glob("*.jsonl"))})

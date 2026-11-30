@@ -33,8 +33,8 @@ class ApprovalActivity : Screen() {
             email=state?.getString("selected")
             selected=line(email ?: "Choose the invitation addressee.")
             button("Choose contact email") {
-                if(Build.VERSION.SDK_INT < 37) { selected.text="The system picker requires Android API 37."; return@button }
-                val pick=Intent(Picker.ACTION_PICK_CONTACTS)
+                val pick=if(Build.VERSION.SDK_INT < 37) Intent(Intent.ACTION_PICK).setType(Email.CONTENT_TYPE)
+                else Intent(Picker.ACTION_PICK_CONTACTS)
                     .putExtra(Intent.EXTRA_USE_SYSTEM_CONTACTS_PICKER,true)
                     .putStringArrayListExtra(Picker.EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS,arrayListOf(Email.CONTENT_ITEM_TYPE))
                     .putExtra(Picker.EXTRA_PICK_CONTACTS_SELECTION_LIMIT,1)
@@ -75,13 +75,20 @@ class ApprovalActivity : Screen() {
         if(uri.scheme!="content") { selected.text="The picker returned an unsupported URI."; return }
         // The trusted system activity returned a one-time URI grant. Platform builds can
         // qualify a provider authority with an Android user ID.
-        if(uri.authority?.substringAfterLast('@')!=Picker.AUTHORITY) {
+        val authority=if(Build.VERSION.SDK_INT >= 37) Picker.AUTHORITY else android.provider.ContactsContract.AUTHORITY
+        if(uri.authority?.substringAfterLast('@')!=authority) {
             selected.text="Unexpected picker provider: "+uri.authority
             return
         }
         val addresses=mutableListOf<String>()
-        contentResolver.query(uri,arrayOf(Data.MIMETYPE,Data.DATA1),null,null,null)?.use { c ->
-            while(c.moveToNext()) if(c.getString(0)==Email.CONTENT_ITEM_TYPE) addresses.add(c.getString(1))
+        try {
+            contentResolver.query(uri,arrayOf(Data.MIMETYPE,Data.DATA1),null,null,null)?.use { c ->
+                while(c.moveToNext()) if(c.getString(0)==Email.CONTENT_ITEM_TYPE) addresses.add(c.getString(1))
+            }
+        } catch (_: SecurityException) {
+            email=null
+            selected.text="The contact picker did not grant access to the selected email."
+            return
         }
         email=addresses.singleOrNull()
         selected.text=email ?: "Choose a single email address."

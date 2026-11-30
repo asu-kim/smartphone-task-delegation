@@ -14,6 +14,15 @@ ADB = str(SDK/"platform-tools/adb")
 
 class Device:
     def __init__(self):
+        self.usb = bool(os.environ.get("RESEARCH_USB_SERIAL"))
+        if self.usb:
+            self.serial = os.environ["RESEARCH_USB_SERIAL"]
+            if not self.output("get-devpath").startswith("usb:"):
+                raise RuntimeError("RESEARCH_USB_SERIAL must identify an authorized USB phone.")
+            if self.prop("ro.product.cpu.abi") != "arm64-v8a" or int(self.prop("ro.build.version.sdk")) < 33:
+                raise RuntimeError("USB study devices require ARM64 and Android API 33 or later.")
+            self.avd = None
+            return
         expected = os.environ.get("RESEARCH_AVD","Pixel_10_Pro_XL")
         lines = sp.check_output([ADB,"devices"],text=True).splitlines()
         matches=[]
@@ -40,6 +49,8 @@ class Device:
         assert re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*",name)
         self.command("shell","-T",f"run-as {pkg} sh -c 'mkdir -p files && cat > files/{name}'",input=data)
     def install(self,variant):
+        if self.usb:
+            self.command("reverse",f"tcp:{PORT}",f"tcp:{PORT}")
         keys=UP/"entity/credentials/keys/cal"
         verifier={}
         for role,group in PREFIXES.items():
@@ -57,6 +68,8 @@ class Device:
             apk=ROOT/role/"build/outputs/apk"/variant/(role+"-"+variant+".apk")
             self.command("install","-r","-t",str(apk))
             identity={"entity":"cal."+role,"authPort":PORT}
+            if self.usb:
+                identity["authHost"]="127.0.0.1"
             if role=="broker":
                 identity["verifiers"]=verifier
                 identity["remoteEntities"]=["cal."+peer for peer in REMOTE]
