@@ -13,49 +13,74 @@ class MainActivity : Screen() {
     @Volatile var latestProposal: Pair<String,List<String>>? = null
     @Volatile var inferenceMillis=0L
     private lateinit var grants: android.widget.LinearLayout
+    private var openTroubleshooting: () -> Unit = {}
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        title("Scheduling assistant")
-        line("Choose one meeting time",22)
-        status=line(if(assistant.task.isEmpty()) "Ready to request approval." else "Last approval is on file.")
-        policy=line("SST · "+assistant.authStatus,16)
-        button("Review meeting times") { requestApproval(false) }
-        button("Use on-device model") { requestApproval(true) }
-        button("Delegate to helper") {
-            runAction(status) {
-                assistant.grant(); assistant.handoff()
-                runOnUiThread {
-                    policy.text="SST · grant acknowledged"
-                    startActivity(Apps.intent(Apps.HELPER,"HelperActivity"))
+        title("Scheduling assistant","Choose one meeting time")
+        status=status(if(assistant.task.isEmpty()) "Ready to request approval." else "Last approval is on file.")
+        policy=caption("SST · "+assistant.authStatus)
+
+        card("Meet with the helper","You approve the times. The helper only learns the one that is free.") {
+            step(1,"Approve meeting times")
+            button("Review meeting times",Style.PRIMARY) { requestApproval(false) }
+            button("Use on-device model") { requestApproval(true) }
+            step(2,"Hand off to the helper")
+            button("Delegate to helper",Style.PRIMARY) {
+                runAction(status) {
+                    assistant.grant(); assistant.handoff()
+                    runOnUiThread {
+                        policy.text="SST · grant acknowledged"
+                        startActivity(Apps.intent(Apps.HELPER,"HelperActivity"))
+                    }
+                    "Opaque task sent to scheduling helper."
                 }
-                "Opaque task sent to scheduling helper."
+            }
+            button("Cancel approval",Style.DANGER) {
+                status.text="Canceling…"
+                Thread {
+                    val local=try { assistant.cancelLocal() } catch(e:Exception) {
+                        runOnUiThread { status.text="Broker cancellation failed · "+e.message }; return@Thread
+                    }
+                    runOnUiThread { status.text="Broker · $local"; policy.text="SST · revocation requested" }
+                    try {
+                        val result=assistant.revoke()
+                        runOnUiThread { policy.text="SST · "+result }
+                    } catch(e:Exception) {
+                        runOnUiThread { policy.text="SST · revoke pending. Retry revocation."; openTroubleshooting() }
+                    }
+                }.start()
             }
         }
-        button("Cancel approval") {
-            Thread {
-                val local=try { assistant.cancelLocal() } catch(e:Exception) {
-                    runOnUiThread { status.text="Broker cancellation failed · "+e.message }; return@Thread
-                }
-                runOnUiThread { status.text="Broker · $local"; policy.text="SST · revocation requested" }
-                try {
-                    val result=assistant.revoke()
-                    runOnUiThread { policy.text="SST · "+result }
-                } catch(e:Exception) {
-                    runOnUiThread { policy.text="SST · revoke pending. Retry revocation." }
-                }
-            }.start()
-        }
-        button("Retry revocation") { runAction(policy) { "SST · "+assistant.revoke() } }
-        button("Retry office policy") { runAction(policy) { "Office SST · "+assistant.revoke("cal.office") } }
 
-        button("Review office scheduling") { reviewOffice("first_available") }
-        button("Review office invitation") { reviewOffice("prepare_invitation") }
-        val request=android.widget.EditText(this).apply { hint="Ask the office agent for a time or an invitation" }
-        addControl(request)
-        button("Propose office tasks on this device") { proposeOffice(request.text.toString()) }
-        grants=android.widget.LinearLayout(this).apply { orientation=android.widget.LinearLayout.VERTICAL }
-        addControl(grants)
+        card("Office agent","Each task you approve can run once.") {
+            label("Ask in your own words")
+            val request=android.widget.EditText(this).apply {
+                hint="e.g. Find a time and draft an invitation"
+                inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                imeOptions=android.view.inputmethod.EditorInfo.IME_ACTION_GO
+            }
+            addControl(request)
+            val propose=button("Propose office tasks on this device",Style.PRIMARY) { proposeOffice(request.text.toString()) }
+            request.setOnEditorActionListener { _,_,_ -> propose.performClick(); true }
+            label("Or choose a task")
+            button("Review office scheduling") { reviewOffice("first_available") }
+            button("Review office invitation") { reviewOffice("prepare_invitation") }
+            label("Active approvals")
+            grants=android.widget.LinearLayout(this).apply { orientation=android.widget.LinearLayout.VERTICAL }
+            addControl(grants)
+        }
+
+        openTroubleshooting=expandable("Troubleshooting") {
+            caption("Use these only if a cancellation did not reach the authorization service.")
+            button("Retry revocation") { runAction(policy) { "SST · "+assistant.revoke() } }
+            button("Retry office policy") { runAction(policy) { "Office SST · "+assistant.revoke("cal.office") } }
+        }
         refreshGrants()
+    }
+    private fun describe(operation: String)=when(operation) {
+        "first_available" -> "Find the first available time"
+        "prepare_invitation" -> "Prepare an unsent invitation"
+        else -> operation
     }
     private fun refreshGrants() {
         work.execute {
@@ -65,16 +90,18 @@ class MainActivity : Screen() {
             }
             runOnUiThread {
                 grants.removeAllViews()
-                for ((id,record) in live) {
-                    val item=android.widget.Button(this)
-                    item.isAllCaps=false
-                    item.text="Cancel "+record.getString("operation")+" "+id.take(8)
-                    item.setOnClickListener { runAction(status) {
-                        val result=assistant.withdraw(id)
-                        refreshGrants()
-                        "Broker · "+result.first+" / SST · "+result.second
-                    } }
-                    grants.addView(item)
+                inside(grants) {
+                    if(live.isEmpty()) caption("No active approvals.")
+                    for ((id,record) in live) {
+                        val ends=java.time.format.DateTimeFormatter.ofPattern("HH:mm").withZone(java.time.ZoneId.systemDefault())
+                            .format(java.time.Instant.ofEpochMilli(record.getLong("expiry")))
+                        line(describe(record.getString("operation"))+" · ends "+ends,15)
+                        button("Cancel "+record.getString("operation")+" "+id.take(8),Style.DANGER) { runAction(status) {
+                            val result=assistant.withdraw(id)
+                            refreshGrants()
+                            "Broker · "+result.first+" / SST · "+result.second
+                        } }
+                    }
                 }
             }
         }
