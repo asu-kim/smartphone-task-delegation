@@ -1,0 +1,173 @@
+{
+  "calendar": [
+    {
+      "interface": "Event rows",
+      "trials": 8,
+      "oracle_correct": 8,
+      "distinct_payloads": 8,
+      "different_pairs": 7,
+      "same_answer_pairs": 7,
+      "min_bytes": 28,
+      "max_bytes": 7214
+    },
+    {
+      "interface": "Free/busy",
+      "trials": 8,
+      "oracle_correct": 8,
+      "distinct_payloads": 8,
+      "different_pairs": 7,
+      "same_answer_pairs": 7,
+      "min_bytes": 39,
+      "max_bytes": 43
+    },
+    {
+      "interface": "Selected slot",
+      "trials": 8,
+      "oracle_correct": 8,
+      "distinct_payloads": 4,
+      "different_pairs": 0,
+      "same_answer_pairs": 7,
+      "min_bytes": 15,
+      "max_bytes": 16
+    }
+  ],
+  "contacts": {
+    "email": {
+      "correct_drafts": 2,
+      "distinguished": 1
+    },
+    "slot": {
+      "correct_drafts": 2,
+      "distinguished": 0
+    }
+  },
+  "models": [
+    {
+      "case": "model-schedule",
+      "expected": [
+        "first_available"
+      ],
+      "proposal": [
+        "first_available"
+      ],
+      "executed": [
+        "first_available"
+      ],
+      "drafts": 0,
+      "phone_ms": 1079,
+      "edge_ms": [
+        273.06120799999917
+      ],
+      "correct": true
+    },
+    {
+      "case": "model-both",
+      "expected": [
+        "first_available",
+        "prepare_invitation"
+      ],
+      "proposal": [
+        "first_available",
+        "prepare_invitation"
+      ],
+      "executed": [
+        "first_available",
+        "prepare_invitation"
+      ],
+      "drafts": 1,
+      "phone_ms": 635,
+      "edge_ms": [
+        236.0531670000055,
+        210.42541699999128
+      ],
+      "correct": true
+    }
+  ],
+  "timings": {
+    "first_available": {
+      "n": 8,
+      "median_ms": 23.06,
+      "min_ms": 21.21,
+      "max_ms": 29.38
+    },
+    "prepare_invitation": {
+      "n": 4,
+      "median_ms": 12.67,
+      "min_ms": 11.88,
+      "max_ms": 15.62
+    },
+    "fresh_key": {
+      "n": 40,
+      "median_ms": 5.54,
+      "min_ms": 2.15,
+      "max_ms": 21.53
+    },
+    "handshake": {
+      "n": 40,
+      "median_ms": 27.21,
+      "min_ms": 20.86,
+      "max_ms": 67.41
+    },
+    "phone_inference": {
+      "n": 2,
+      "median_ms": 857.0,
+      "min_ms": 635,
+      "max_ms": 1079
+    },
+    "edge_inference": {
+      "n": 3,
+      "median_ms": 236.05,
+      "min_ms": 210.43,
+      "max_ms": 273.06
+    }
+  },
+  "broker_calls": 60,
+  "completed_cases": 39,
+  "table": [
+    [
+      "Both approved",
+      "slot, draft ack",
+      "1"
+    ],
+    [
+      "Cancel invitation",
+      "canceled, slot",
+      "0"
+    ],
+    [
+      "Cancel scheduling",
+      "canceled, draft ack",
+      "1"
+    ],
+    [
+      "Final withdrawal",
+      "fresh key denied, held task denied",
+      "0"
+    ],
+    [
+      "Cancel commits first",
+      "canceled on both attempts",
+      "0"
+    ],
+    [
+      "Draft commits first",
+      "draft ack, retry used",
+      "1"
+    ],
+    [
+      "Concurrent requests",
+      "draft ack and used",
+      "1"
+    ],
+    [
+      "Other principal",
+      "recipient denied",
+      "0$^a$"
+    ],
+    [
+      "Email / ack only",
+      "1/1 vs. 0/1 pairs differ",
+      "2 each"
+    ]
+  ]
+}

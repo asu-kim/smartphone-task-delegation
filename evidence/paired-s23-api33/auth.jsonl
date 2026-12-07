@@ -1,0 +1,56 @@
+{"case":"selective-held-first_available","event":4,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"selective-held-first_available","event":7,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-held-first_available","event":8,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-held-first_available","event":21,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"service-wide-held-first_available","event":32,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"service-wide-held-first_available","event":35,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"service-wide-held-first_available","event":36,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"service-wide-held-first_available","event":43,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"selective-held-prepare_invitation","event":60,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"selective-held-prepare_invitation","event":63,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-held-prepare_invitation","event":64,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-held-prepare_invitation","event":77,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"service-wide-held-prepare_invitation","event":88,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"service-wide-held-prepare_invitation","event":91,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"service-wide-held-prepare_invitation","event":92,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"service-wide-held-prepare_invitation","event":99,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"selective-reconnect-first_available","event":116,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"selective-reconnect-first_available","event":119,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-reconnect-first_available","event":120,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-reconnect-first_available","event":131,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-reconnect-first_available","event":132,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-reconnect-first_available","event":137,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"service-wide-reconnect-first_available","event":148,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"service-wide-reconnect-first_available","event":151,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"service-wide-reconnect-first_available","event":152,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"service-wide-reconnect-first_available","event":159,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"service-wide-reconnect-first_available","event":164,"request":"fresh key","peer":"cal.office","decision":"denied"}
+{"case":"service-wide-reconnect-first_available-regrant","event":175,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"service-wide-reconnect-first_available-regrant","event":177,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"service-wide-reconnect-first_available-regrant","event":178,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"service-wide-reconnect-first_available-regrant","event":183,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"selective-reconnect-prepare_invitation","event":194,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"selective-reconnect-prepare_invitation","event":197,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-reconnect-prepare_invitation","event":198,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-reconnect-prepare_invitation","event":209,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-reconnect-prepare_invitation","event":210,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-reconnect-prepare_invitation","event":215,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"service-wide-reconnect-prepare_invitation","event":226,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"service-wide-reconnect-prepare_invitation","event":229,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"service-wide-reconnect-prepare_invitation","event":230,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"service-wide-reconnect-prepare_invitation","event":237,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"service-wide-reconnect-prepare_invitation","event":242,"request":"fresh key","peer":"cal.office","decision":"denied"}
+{"case":"service-wide-reconnect-prepare_invitation-regrant","event":253,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"service-wide-reconnect-prepare_invitation-regrant","event":255,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"service-wide-reconnect-prepare_invitation-regrant","event":256,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"service-wide-reconnect-prepare_invitation-regrant","event":261,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"selective-restart-first_available","event":272,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"selective-restart-first_available","event":275,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-restart-first_available","event":276,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-restart-first_available","event":291,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-restart-first_available","event":292,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-restart-first_available","event":297,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"selective-stale-choice","event":308,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"selective-stale-choice","event":311,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"selective-stale-choice","event":312,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"selective-stale-choice","event":326,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}

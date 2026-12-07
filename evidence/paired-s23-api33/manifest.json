@@ -1,0 +1,111 @@
+{
+  "git_head": "bd77fabadde0049df2c6cbd6480b693f29465619",
+  "measurement_source_dirty": false,
+  "source_sha256": "ab4bbaf968a5af7acdb9ff5d032799ca7ca554d2722af8ae4f2d9023dd33ab06",
+  "started_utc": "2026-12-07T17:54:27.857789+00:00",
+  "finished_utc": "2026-12-07T17:55:34.635909+00:00",
+  "sections": [
+    "paired",
+    "restart",
+    "stale-choice"
+  ],
+  "fixture": {
+    "date_utc": "2027-04-12",
+    "candidate_times": [
+      "10:00",
+      "11:00",
+      "14:00"
+    ],
+    "minutes": 30,
+    "contacts": {
+      "Arden Vale": "arden.vale@example.invalid",
+      "Mira Finch": "mira.finch@example.invalid"
+    },
+    "fixed_invitation_time": "2027-04-12T11:00:00Z"
+  },
+  "model": {
+    "android_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "mac_model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "format": "Q4_K_M GGUF",
+    "runtime": "llama.cpp b12617",
+    "mac_model_sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+    "android_model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "android_binary_sha256": "db82377125f69e87c06b402bba1af072e2a4c4cc9945946e4d6378cc213a84d7",
+    "mac_binary_sha256": "685941b8df982e4e205fd20492f9aaa9418f2d1224ba3d311a686abd0edb0439",
+    "generation": {
+      "temperature": 0,
+      "seed": 7,
+      "max_tokens": 32
+    },
+    "placement": [
+      "separate Android loopback process",
+      "separate Mac loopback process called by the office client"
+    ]
+  },
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "os_version": "27.0.1",
+    "processes": [
+      "Java SST Auth",
+      "Node office principal",
+      "Node alternative principal"
+    ]
+  },
+  "device": {
+    "avd": null,
+    "model": "SM-S911U",
+    "api": "33",
+    "abi": "arm64-v8a",
+    "fingerprint": "samsung/dm1qsqw/dm1q:13/TP1A.220624.014/S911USQU1AWBE:user/release-keys"
+  },
+  "android_identities": [
+    {
+      "package": "org.example.calendar.assistant",
+      "uid": 10377,
+      "principal": "cal.assistant",
+      "read_calendar": false,
+      "write_calendar": false
+    },
+    {
+      "package": "org.example.calendar.helper",
+      "uid": 10372,
+      "principal": "cal.helper",
+      "read_calendar": false,
+      "write_calendar": false
+    },
+    {
+      "package": "org.example.calendar.broker",
+      "uid": 10371,
+      "principal": "cal.broker",
+      "read_calendar": true,
+      "write_calendar": true
+    }
+  ],
+  "sst": {
+    "revision": "9831f2c044f5b63a93c20fab59f1e7fa4ed48c13",
+    "version": "2.1.0",
+    "peers": [
+      "cal.office",
+      "cal.visitor"
+    ],
+    "subject_group": "Office",
+    "service_group": "Schedule",
+    "config_sha256": "6f0afa1a434499ec598bcacfee44addf05c1b95f1b505188f7d2e7ea5bd51538",
+    "route": "adb forward to phone loopback; Auth via adb reverse tcp:25970"
+  },
+  "apk_sha256": {
+    "assistant": "865a44710e53b76f9c25704593974e2951a9780c1be5ed309e92881fb87978ef",
+    "helper": "78621e634fa2574d547df6982f4b21a0c478837715e9286bfbb0d9ab643338a2",
+    "broker": "e1ec65276caa6800823d15a9919496688b1d5ee775561207b1be2696a2d48872"
+  },
+  "instrumentation_sha256": "5d006dec4422cdc33af403861d8ddbdab4633c73aef190c8c3a8ab43046f3b0a",
+  "evidence_sha256": {
+    "auth.jsonl": "b29e786cd82cdd43227710232a3f6083d9c637816ebafd7cfd3d1fcaf0ac8f96",
+    "broker-decisions.jsonl": "79675b32c84dea1b0c76ad0008d991e1ea4a9b5b21db0edcc089d2c0a7701823",
+    "broker-requests.jsonl": "56c9dbb7258e4c6a5de6e976779e70c0636cc15588d1ea825a29f395d543dc95",
+    "edge.jsonl": "03ab38563e16c40e72b73b56b896952671a976110a0f21e997c0b33f0e04e3a0",
+    "phone.jsonl": "7551a03acb8b475e538d76fa3ce91081342a03831db49beba5af59d8a7db1807",
+    "restart.jsonl": "88730b558c4b1a81a5d769b8e64b344c4142c7ad516a7a9ad15ba6677135ceb6"
+  }
+}

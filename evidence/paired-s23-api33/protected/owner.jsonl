@@ -1,0 +1,36 @@
+{"case":"protected-held-first_available","event":1,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-held-first_available","event":2,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-held-first_available","event":3,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-held-first_available","event":4,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-first_available","event":5,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-held-first_available","event":6,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-held-first_available","event":7,"package":"com.samsung.android.app.contacts","control":"Mira Finch"}
+{"case":"protected-held-first_available","event":8,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-first_available","event":16,"package":"org.example.calendar.assistant","control":"Cancel first_available 6561431d","canceled":"6561431d-580e-48eb-b0c1-c314113df26b"}
+{"case":"protected-held-prepare_invitation","event":25,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-held-prepare_invitation","event":26,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-held-prepare_invitation","event":27,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-held-prepare_invitation","event":28,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-prepare_invitation","event":29,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-held-prepare_invitation","event":30,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-held-prepare_invitation","event":31,"package":"com.samsung.android.app.contacts","control":"Mira Finch"}
+{"case":"protected-held-prepare_invitation","event":32,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-prepare_invitation","event":40,"package":"org.example.calendar.assistant","control":"Cancel prepare_invitation 98d035df","canceled":"98d035df-35de-470d-bed9-595e23af22d0"}
+{"case":"protected-reconnect-first_available","event":48,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-reconnect-first_available","event":49,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-reconnect-first_available","event":50,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-reconnect-first_available","event":51,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-first_available","event":52,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-reconnect-first_available","event":53,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-reconnect-first_available","event":54,"package":"com.samsung.android.app.contacts","control":"Mira Finch"}
+{"case":"protected-reconnect-first_available","event":55,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-first_available","event":63,"package":"org.example.calendar.assistant","control":"Cancel first_available ab33ced8","canceled":"ab33ced8-9d85-4fb2-9c81-4914100e6bc6"}
+{"case":"protected-reconnect-prepare_invitation","event":76,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-reconnect-prepare_invitation","event":77,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-reconnect-prepare_invitation","event":78,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-reconnect-prepare_invitation","event":79,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-prepare_invitation","event":80,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-reconnect-prepare_invitation","event":81,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-reconnect-prepare_invitation","event":82,"package":"com.samsung.android.app.contacts","control":"Mira Finch"}
+{"case":"protected-reconnect-prepare_invitation","event":83,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-prepare_invitation","event":91,"package":"org.example.calendar.assistant","control":"Cancel prepare_invitation 189b34c8","canceled":"189b34c8-c875-407a-8a60-d8a6eaf58b38"}

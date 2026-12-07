@@ -1,0 +1,9 @@
+Both approved & slot, draft ack & 1 \\
+Cancel invitation & canceled, slot & 0 \\
+Cancel scheduling & canceled, draft ack & 1 \\
+Final withdrawal & fresh key denied, held task denied & 0 \\
+Cancel commits first & canceled on both attempts & 0 \\
+Draft commits first & draft ack, retry used & 1 \\
+Concurrent requests & draft ack and used & 1 \\
+Other principal & recipient denied & 0$^a$ \\
+Email / ack only & 1/1 vs. 0/1 pairs differ & 2 each \\

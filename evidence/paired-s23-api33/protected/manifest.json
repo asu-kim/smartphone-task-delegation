@@ -1,0 +1,25 @@
+{
+  "git_head": "bd77fabadde0049df2c6cbd6480b693f29465619",
+  "measurement_source_dirty": false,
+  "source_sha256": "ab4bbaf968a5af7acdb9ff5d032799ca7ca554d2722af8ae4f2d9023dd33ab06",
+  "variant": "protected debug",
+  "started_utc": "2026-12-07T17:55:54.522522+00:00",
+  "finished_utc": "2026-12-07T17:57:49.008585+00:00",
+  "device": {
+    "avd": null,
+    "transport": "usb",
+    "model": "SM-S911U",
+    "api": "33",
+    "abi": "arm64-v8a",
+    "fingerprint": "samsung/dm1qsqw/dm1q:13/TP1A.220624.014/S911USQU1AWBE:user/release-keys"
+  },
+  "picker": "com.samsung.android.app.contacts",
+  "broker_apk_sha256": "dea60cedd1c76f25f70213e707d9f3b804fbf1353cab8837da3a67d916d5cd58",
+  "reader_sha256": "d15786a106eb8741d746d163ff7f00ea9a76bb365c4f5e37bf3913a6ea6f2880",
+  "evidence_sha256": {
+    "auth.jsonl": "21c6066603728d278a227918f108c1790f45a49e1a2da524ae132653c722a7ed",
+    "database.jsonl": "4980882a12e2273dab18fab8aeeeb410cbdb6a73e3d1fc047a7df8978ebf1b58",
+    "edge.jsonl": "ff6d0d717c083a0ea4801a717cee0389d827746ccdbe8692e448b5baf9b6e49f",
+    "owner.jsonl": "f032ab3d11ccf985514452ee74ccb2cb32516d5add82b0bd595d62cfac88a3d0"
+  }
+}
