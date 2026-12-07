@@ -182,7 +182,9 @@ def protected(trace, case, link, canceled):
     survivor, = [op for op in OPS if op != canceled]
     owner = trace.rows("owner", case)
     assert owner[-1]["canceled"] == initial[canceled] and owner[-1]["event"] < offers[-1]["event"]
-    assert any(r["package"] == "com.android.contactspicker" and r["control"] == "Mira Finch" for r in owner)
+    # API 37 AVD: system Contact Picker. Galaxy S23 (API 33): Samsung Contacts, selected by name or address.
+    assert any(r["package"] in ("com.android.contactspicker", "com.samsung.android.app.contacts")
+               and r["control"] in ("Mira Finch", "mira.finch@example.invalid") for r in owner)
     assert json.loads(offers[-1]["result"]["wire"])["offers"] == [dict(task=initial[survivor], operation=survivor)]
     opens, keys = connections(trace, case)
     assert len(opens) == (2 if link == "reconnect" else 1)

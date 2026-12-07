@@ -1,13 +1,19 @@
-"""Repeat the selective matrix through owner controls on the protected debug APK."""
+"""Repeat the selective matrix through owner controls on the protected debug APK.
+
+Runs on the API 37 research AVD (system Contact Picker) or on a USB phone selected with
+RESEARCH_USB_SERIAL, such as the Galaxy S23 on API 33 (Samsung Contacts).
+"""
 import argparse
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import time
 import uuid
+import xml.etree.ElementTree as ET
 from contextlib import closing
 from pathlib import Path
 
@@ -19,6 +25,60 @@ from office_runtime import Edge, forwarding
 CHECK = ROOT / "evidence/office-protected"
 sys.path.insert(0, str(CHECK))
 from check import tap
+
+# Same picker choice and synthetic contact as the benchmark instrumentation (OfficeStudy.kt).
+SYSTEM_PICKER = "com.android.contactspicker"
+SAMSUNG_PICKER = "com.samsung.android.app.contacts"
+CONTACT, ADDRESS = "Mira Finch", "mira.finch@example.invalid"
+CONFIRM = ("Done", "Allow", "Select", "Share", "Continue")
+
+
+def picker_package(device):
+    return SYSTEM_PICKER if int(device.prop("ro.build.version.sdk")) >= 37 else SAMSUNG_PICKER
+
+
+def screen(device):
+    xml = device.output("exec-out", "uiautomator", "dump", "/dev/tty")
+    if "<?xml" not in xml or "</hierarchy>" not in xml:
+        return []
+    return list(ET.fromstring(xml[xml.index("<?xml"):xml.rindex("</hierarchy>")+12]).iter("node"))
+
+
+def find(nodes, package, label):
+    for node in nodes:
+        if node.get("package") != package:
+            continue
+        text, desc = node.get("text") or "", node.get("content-desc") or ""
+        if label in (text, desc) or (desc and desc.startswith(label+",")):
+            left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+            if right > left and bottom > top:
+                return (left+right)//2, (top+bottom)//2
+    return None
+
+
+def choose_contact(study, device, broker, picker):
+    """Select the synthetic addressee in whichever picker the platform provides."""
+    tap(device, broker, "Choose contact email")
+    study.rec.row("owner", package=broker, control="Choose contact email")
+    selected = False
+    deadline = time.monotonic()+40
+    while time.monotonic() < deadline:
+        nodes = screen(device)
+        if find(nodes, broker, ADDRESS):
+            return
+        packages = {n.get("package") for n in nodes}
+        if picker in packages:
+            labels = CONFIRM if selected else (CONTACT, ADDRESS)
+            for label in labels:
+                point = find(nodes, picker, label)
+                if point:
+                    device.command("shell", "input", "tap", str(point[0]), str(point[1]))
+                    study.rec.row("owner", package=picker, control=label)
+                    selected = selected or label in (CONTACT, ADDRESS)
+                    break
+        time.sleep(.2)
+    seen = sorted(p for p in {n.get("package") for n in screen(device)} if p)
+    raise RuntimeError(f"Contact selection did not return {ADDRESS} to the broker (foreground: {seen})")
 
 
 def install_reader(device, package):
@@ -36,7 +96,7 @@ def install_reader(device, package):
     return name
 
 
-def run_cell(study, device, reader, link, canceled):
+def run_cell(study, device, reader, picker, link, canceled):
     broker, assistant = PREFIX+"broker", PREFIX+"assistant"
     study.rec.trace()
     study.rec.case = f"protected-{link}-{canceled}"
@@ -47,11 +107,12 @@ def run_cell(study, device, reader, link, canceled):
                    stdout=subprocess.DEVNULL)
     for package, label in [(broker, "Prepare office calendar"), (broker, "Open scheduling assistant"),
                            (assistant, "Review office scheduling"), (broker, "Approve one use"),
-                           (assistant, "Review office invitation"), (broker, "Choose contact email"),
-                           ("com.android.contactspicker", "Mira Finch"), ("com.android.contactspicker", "Done"),
-                           (broker, "Approve one use")]:
+                           (assistant, "Review office invitation")]:
         tap(device, package, label)
         study.rec.row("owner", package=package, control=label)
+    choose_contact(study, device, broker, picker)
+    tap(device, broker, "Approve one use")
+    study.rec.row("owner", package=broker, control="Approve one use")
     session = study.session()
     offers = study.offered(session)
     handles = {o["operation"]: o["task"] for o in offers}
@@ -98,6 +159,9 @@ def main(out):
     installed = device.output("shell", "sha256sum", apk).split()[0]
     assert installed == sha(ROOT/"broker/build/outputs/apk/debug/broker-debug.apk")
     digest = source_digest()
+    picker = picker_package(device)
+    if picker == SAMSUNG_PICKER:
+        assert device.output("shell", "pm", "path", SAMSUNG_PICKER).startswith("package:"), "Samsung Contacts is not installed"
     rec = Recording(out)
     reader = install_reader(device, broker)
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -107,7 +171,7 @@ def main(out):
             for link in ("held", "reconnect"):
                 for canceled in (SCHEDULE, DRAFT):
                     try:
-                        run_cell(study, device, reader, link, canceled)
+                        run_cell(study, device, reader, picker, link, canceled)
                     except Exception as error:
                         rec.row("errors", message=str(error))
                         print(f"{rec.case}: {error}", flush=True)
@@ -117,7 +181,10 @@ def main(out):
         device.command("shell", "run-as", broker, "rm", "files/"+reader)
         manifest = dict(**source_commit(digest), source_sha256=digest, variant="protected debug",
                         started_utc=started, finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                        device=dict(avd=device.avd, api=device.prop("ro.build.version.sdk"), abi=device.prop("ro.product.cpu.abi")),
+                        device=dict(avd=device.avd, transport="usb" if device.usb else "emulator",
+                                    model=device.prop("ro.product.model"), api=device.prop("ro.build.version.sdk"),
+                                    abi=device.prop("ro.product.cpu.abi"), fingerprint=device.prop("ro.build.fingerprint")),
+                        picker=picker,
                         broker_apk_sha256=installed, reader_sha256=sha(CHECK/"DraftRead.java"),
                         evidence_sha256={p.name: sha(p) for p in sorted(out.glob("*.jsonl"))})
         (out/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")

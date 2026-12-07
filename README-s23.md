@@ -13,8 +13,7 @@ On the S23, open **Settings → About phone → Software information** and tap *
 Run the commands in the same terminal. Adjust the checkout and SDK paths if yours differ.
 
 ```bash
-cd "$HOME/calendar-delegation-android"
-git switch s23
+cd "$HOME/smartphone-task-delegation-s23/
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 adb="$ANDROID_HOME/platform-tools/adb"
 "$adb" devices -l
