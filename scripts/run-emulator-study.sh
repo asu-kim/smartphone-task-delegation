@@ -1,10 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-out="${1:-.local/runs/$(date -u +%Y%m%dT%H%M%SZ)}"
-mkdir -p "$(dirname "$out")"
-mkdir "$out"  # Keep every completed or interrupted capture.
-python3 scripts/host.py
+if [[ ${1:-} != --auth-ready ]]; then
+    out="${1:-.local/runs/$(date -u +%Y%m%dT%H%M%SZ)}"
+    mkdir -p "$(dirname "$out")"
+    mkdir "$out"  # Keep every completed or interrupted capture.
+    exec env -u OFFICE_STUDY python3 scripts/host.py --run bash scripts/run-emulator-study.sh --auth-ready "$out"
+fi
+out=$2
 cp .local/upstream-example.json "$out/host-example.json"
 cp .local/calendar.graph "$out/configuration.json"
 ./scripts/model-assets.sh

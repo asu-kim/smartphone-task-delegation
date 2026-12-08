@@ -9,6 +9,8 @@ Open the repository root in Android Studio. Both deployments use the same Gradle
 - [Android emulator (Pixel API 37)](android-emulator/README.md)
 - [Physical Galaxy S23 over USB (API 33)](galaxy-s23/README.md)
 
+Automated studies stop their Mac Auth server after the run, including on failure or Ctrl+C. The S23 evidence runner starts Auth for each of its two studies and stops it between them. For an interactive demo after an experiment, run `./scripts/setup-demo.sh` to start the demo Auth server.
+
 ### Capture and verify Galaxy S23 evidence
 
 After USB setup, export the phone serial shown by `adb devices -l` and run the evidence script from the repository root.

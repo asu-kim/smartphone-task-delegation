@@ -4,6 +4,7 @@ import json
 import os
 import re
 import secrets
+import signal
 import socket
 import subprocess as sp
 import sys
@@ -98,12 +99,7 @@ def provision():
         # Upgrade this isolated research Auth while retaining its credentials and database.
         with (LOCAL/"provision.log").open("a") as log:
             run("mvn","-q","-DskipTests","package",cwd=UP/"auth",stdout=log,stderr=sp.STDOUT)
-        if started():
-            import signal
-            os.kill(int((LOCAL/"auth.pid").read_text()),signal.SIGTERM)
-            for _ in range(80):
-                if not started(): break
-                time.sleep(.1)
+        stop()
         (LOCAL/"audited").touch()
 
 
@@ -118,8 +114,28 @@ def started():
     if not pid_file.exists():
         return False
     pid = pid_file.read_text().strip()
+    if not pid.isdecimal() or int(pid) <= 1:
+        return False
     args = sp.run(["ps", "-p", pid, "-o", "command="], capture_output=True, text=True).stdout
-    return str(UP/"auth/auth-server/target/auth-server-jar-with-dependencies.jar") in args
+    jar = UP/"auth/auth-server/target/auth-server-jar-with-dependencies.jar"
+    return args.rstrip().endswith(f" -jar {jar} -p ../properties/exampleAuth101.properties")
+
+
+def stop():
+    pid_file = LOCAL/"auth.pid"
+    if started():
+        pid = int(pid_file.read_text())
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        for _ in range(100):
+            if not started():
+                break
+            time.sleep(.1)
+        else:
+            raise RuntimeError(f"Auth PID {pid} did not exit after SIGTERM.")
+    pid_file.unlink(missing_ok=True)
 
 
 def start():
@@ -132,9 +148,9 @@ def start():
             proc = sp.Popen(["java", "-Djava.awt.headless=true", "-jar", str(UP/"auth/auth-server/target/auth-server-jar-with-dependencies.jar"),
                              "-p", "../properties/exampleAuth101.properties"], cwd=UP/"auth/auth-server",
                             stdin=sp.PIPE, stdout=log, stderr=log, start_new_session=True)
+            (LOCAL/"auth.pid").write_text(str(proc.pid))
             proc.stdin.write(b"y\n"+(LOCAL/"auth.pass").read_bytes()+b"\n")
             proc.stdin.close()
-        (LOCAL/"auth.pid").write_text(str(proc.pid))
     for _ in range(100):
         try:
             with socket.create_connection(("127.0.0.1", PORT), .2) as sock:
@@ -146,13 +162,48 @@ def start():
     raise RuntimeError("Auth failed its SST hello. Inspect .local/auth.log.")
 
 
+def prepare():
+    input_tree()
+    provision()
+    start()
+    evidence=LOCAL/"upstream-example.json"
+    if not evidence.exists():
+        from host_example import example
+        evidence.write_text(json.dumps(example(),indent=2)+"\n")
+
+
+def run_study(command):
+    # Keep the caller's Gradle environment separate from the Auth JDK.
+    study_env = os.environ.copy()
+    child = None
+
+    def interrupt(signum, frame):
+        if child is not None:
+            try:
+                os.killpg(child.pid, signum)
+            except ProcessLookupError:
+                pass
+        raise SystemExit(128 + signum)
+
+    try:
+        for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            signal.signal(sig, interrupt)
+        prepare()
+        child = sp.Popen(command, env=study_env, start_new_session=True)
+        code = child.wait()
+        return code if code >= 0 else 128 - code
+    finally:
+        for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            signal.signal(sig, signal.SIG_IGN)
+        if child is not None:
+            child.wait()
+        stop()
+
+
 if __name__ == "__main__":
-    with (LOCAL/"host.lock").open("w") as lock:
+    with (LOCAL/"host.lock").open("a") as lock:
+        # Serialize users of this Auth through capture and shutdown.
         fcntl.flock(lock, fcntl.LOCK_EX)
-        input_tree()
-        provision()
-        start()
-        evidence=LOCAL/"upstream-example.json"
-        if not evidence.exists():
-            from host_example import example
-            evidence.write_text(json.dumps(example(),indent=2)+"\n")
+        if sys.argv[1:2] == ["--run"]:
+            sys.exit(run_study(sys.argv[2:]))
+        prepare()
