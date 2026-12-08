@@ -24,45 +24,60 @@ class ApprovalActivity : Screen() {
         val draft=operation=="prepare_invitation"
         val office=recipient=="cal.office"
         val ttl=Interface.ttl(this)
-        title(if(draft) "Approve an unsent invitation" else "Approve meeting times")
-        line(if(office) "Office agent · cal.office" else "Scheduling helper · cal.helper")
-        line(if(office) "Monday, 12 April 2027 · UTC" else "Monday, 15 March 2027 · UTC")
-        val mode=Interface.mode(this)
-        if(draft) {
-            line("Prepare one unsent invitation at 11:00 UTC in this broker.")
-            email=state?.getString("selected")
-            selected=line(email ?: "Choose the invitation addressee.")
-            button("Choose contact email") {
-                val pick=if(Build.VERSION.SDK_INT < 37) Intent(Intent.ACTION_PICK).setType(Email.CONTENT_TYPE)
-                else Intent(Picker.ACTION_PICK_CONTACTS)
-                    .putExtra(Intent.EXTRA_USE_SYSTEM_CONTACTS_PICKER,true)
-                    .putStringArrayListExtra(Picker.EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS,arrayListOf(Email.CONTENT_ITEM_TYPE))
-                    .putExtra(Picker.EXTRA_PICK_CONTACTS_SELECTION_LIMIT,1)
-                try { startActivityForResult(pick,7) } catch(e:android.content.ActivityNotFoundException) { selected.text="System Contact Picker unavailable." }
-            }
-            line(if(mode=="email") "Benchmark control: share the selected email with the office agent before it requests the draft."
-                else "The office agent receives a draft acknowledgment.")
-        } else {
-            line("10:00–10:30\n11:00–11:30\n14:00–14:30",24)
-            line("First available in the order shown. Authorize one release.")
-        }
         val policy=ServicePolicy.get(this)
         val deadline=policy.deadline(recipient,System.currentTimeMillis()+ttl)
-        line("One use. Approval ends by ${java.time.Instant.ofEpochMilli(deadline)}.")
-        val message=line("")
-        button("Approve one use") {
-            if(draft && email==null) { message.text="Select one email first."; return@button }
-            runAction(message) {
-                val (task,end)=policy.approve(recipient,operation,deadline,mode,email)
-                runOnUiThread {
-                    setResult(RESULT_OK,Intent().putExtra("task",task).putExtra("expiry",end)
-                        .putExtra("recipient",recipient).putExtra("operation",operation))
-                    finish()
+        val mode=Interface.mode(this)
+        title(if(draft) "Approve an unsent invitation" else "Approve meeting times",
+            if(office) "The office agent is asking for permission." else "The scheduling helper is asking for permission.")
+        card {
+            label("Requested by")
+            chip(if(office) "Office agent · cal.office" else "Scheduling helper · cal.helper")
+            label("Day")
+            line(if(office) "Monday, 12 April 2027 · UTC" else "Monday, 15 March 2027 · UTC",17)
+        }
+        if(draft) {
+            card("What it will do","Prepare one unsent invitation at 11:00 UTC in this broker. Nothing is sent.") {
+                label("Send to")
+                email=state?.getString("selected")
+                selected=line(email ?: "Choose the invitation addressee.",17)
+                button("Choose contact email") {
+                    val pick=if(Build.VERSION.SDK_INT < 37) Intent(Intent.ACTION_PICK).setType(Email.CONTENT_TYPE)
+                    else Intent(Picker.ACTION_PICK_CONTACTS)
+                        .putExtra(Intent.EXTRA_USE_SYSTEM_CONTACTS_PICKER,true)
+                        .putStringArrayListExtra(Picker.EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS,arrayListOf(Email.CONTENT_ITEM_TYPE))
+                        .putExtra(Picker.EXTRA_PICK_CONTACTS_SELECTION_LIMIT,1)
+                    try { startActivityForResult(pick,7) } catch(e:android.content.ActivityNotFoundException) { selected.text="System Contact Picker unavailable." }
                 }
-                "Approved"
+                caption(if(mode=="email") "Benchmark control: share the selected email with the office agent before it requests the draft."
+                    else "The office agent receives a draft acknowledgment.")
+            }
+        } else {
+            card("Times it may choose from","It gets the first free time in this order, and nothing else from your calendar.") {
+                for ((rank,slot) in listOf("10:00–10:30","11:00–11:30","14:00–14:30").withIndex()) step(rank+1,slot)
             }
         }
-        button("Decline") { setResult(RESULT_CANCELED); finish() }
+        val clock=java.time.format.DateTimeFormatter.ofPattern("HH:mm 'UTC'").withZone(java.time.ZoneOffset.UTC)
+        val minutes=((deadline-System.currentTimeMillis())/60000).coerceAtLeast(1)
+        caption("Works once. Expires at ${clock.format(java.time.Instant.ofEpochMilli(deadline))} (in about $minutes min).")
+        footer {
+            val message=status("Review the request, then approve or decline.",15)
+            row {
+                button("Decline",Style.SECONDARY) { setResult(RESULT_CANCELED); finish() }
+                button("Approve one use",Style.PRIMARY) {
+                    if(draft && email==null) { message.text="Select one email first."; return@button }
+                    message.text="Approving…"
+                    runAction(message) {
+                        val (task,end)=policy.approve(recipient,operation,deadline,mode,email)
+                        runOnUiThread {
+                            setResult(RESULT_OK,Intent().putExtra("task",task).putExtra("expiry",end)
+                                .putExtra("recipient",recipient).putExtra("operation",operation))
+                            finish()
+                        }
+                        "Approved"
+                    }
+                }
+            }
+        }
     }
     override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("selected",email) }
     @Deprecated("Activity result")
