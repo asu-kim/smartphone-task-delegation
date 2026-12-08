@@ -4,16 +4,15 @@ This guide covers a physical Galaxy S23 running Android 13 (API 33), connected b
 
 ## 1. Prepare the Mac and phone
 
-Install the [Mac build dependencies](README.md#build-and-dependencies). In Android Studio’s **Tools → SDK Manager**, install **Android SDK Platform 37**, **Android SDK Build-Tools 36.0.0** and **Android SDK Platform-Tools**. API 37 is the compile SDK on the Mac. The S23 can stay on API 33.
+Install the [Mac build dependencies](../README.md#build-and-dependencies). In Android Studio’s **Tools → SDK Manager**, install **Android SDK Platform 37**, **Android SDK Build-Tools 36.0.0** and **Android SDK Platform-Tools**. API 37 is the compile SDK on the Mac. The S23 can stay on API 33.
 
 On the S23, open **Settings → About phone → Software information** and tap **Build number** seven times. Enable **Settings → Developer options → USB debugging**, connect the phone using a USB data cable and unlock it. Accept the USB debugging prompt on the phone.
 
 ## 2. Verify the USB connection
 
-Run the commands in the same terminal. Adjust the checkout and SDK paths if yours differ.
+Run the commands in the same terminal. Start at the repository root and adjust the SDK path if needed.
 
 ```bash
-cd "$HOME/smartphone-task-delegation-s23/
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 adb="$ANDROID_HOME/platform-tools/adb"
 "$adb" devices -l
@@ -21,10 +20,10 @@ adb="$ANDROID_HOME/platform-tools/adb"
 
 Find the USB row for the S23. Its status should be `device`. An additional `emulator-5554` row is fine. If the phone shows `unauthorized`, unlock it and accept the debugging prompt. If the USB row is missing, reconnect the cable and repeat the listing.
 
-The S23 used in this checkout has serial `RFCW316DZ2T`. Substitute the serial from your USB row when using another phone. Check the same device the study will select:
+Substitute the serial from your USB row below. Check the same device the study will select:
 
 ```bash
-export RESEARCH_USB_SERIAL=RFCW316DZ2T
+export RESEARCH_USB_SERIAL="<your USB serial>"
 "$adb" -s "$RESEARCH_USB_SERIAL" get-state
 "$adb" -s "$RESEARCH_USB_SERIAL" shell getprop ro.build.version.sdk
 ```
@@ -50,9 +49,9 @@ For the interactive helper demo, run `./scripts/setup-demo.sh` with the serial e
 You can go straight from the USB checks to this step. Keep the S23 connected and unlocked while the study uses its screen.
 
 ```bash
-./scripts/run-office-study.sh
+./galaxy-s23/run-office-study.sh
 ```
 
-The runner builds and installs the study apps, provisions authentication over USB, and uses two synthetic contacts and a local study calendar. On API 33, email selection uses Samsung Contacts. The runner restores the debug apps after capture. The separate `--paired` protected comparison uses the API 37 emulator.
+The runner builds and installs the study apps, provisions authentication over USB, and uses two synthetic contacts and a local study calendar. On API 33, email selection uses Samsung Contacts. The runner restores the debug apps after capture. Pass `--paired` to the same launcher to run the protected comparison on the S23.
 
 On success, the terminal prints `Office capture and derived tables saved in …`. Open `results/summary.json` inside that run directory for case counts and latency measurements, or `results/outcomes.csv` for the observed outcomes. The earlier Gradle `BUILD SUCCESSFUL` message marks only the build stage.

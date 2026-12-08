@@ -4,44 +4,17 @@ The Android broker lets the owner approve a scheduling task and a separate unsen
 
 ## Reproduce the office study
 
-### Galaxy S23 over USB (Android 13 / API 33)
+Open the repository root in Android Studio. Both deployments use the same Gradle project, Android apps and study scripts. Choose the guide for your device.
 
-Install the same Mac build dependencies and SDK Platform 37 described below. Enable USB debugging on the phone, connect it with a data cable, authorize the Mac and unlock the screen. In the project directory, select the serial printed next to the USB device:
-
-```sh
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-"$ANDROID_HOME/platform-tools/adb" devices -l
-export RESEARCH_USB_SERIAL="<your USB serial>"
-./scripts/setup-demo.sh
-```
-
-Open **Calendar broker**, seed the study calendar using its on-screen control, and open **Scheduling assistant**. Keep the USB connection active for the Mac Auth service. After reconnecting USB, rerun setup to restore the reverse port mapping.
-
-For the standard automated office study, use the same terminal and keep the phone unlocked. The runner installs the benchmark apps, seeds two synthetic contacts and a local study calendar, and restores the debug apps on exit. On API 33 the broker requests a single email through Samsung Contacts. The paired protected comparison uses the API 37 emulator picker. Unset `RESEARCH_USB_SERIAL` to return to emulator selection.
-
-```sh
-./scripts/run-office-study.sh
-```
-
-### Before the first run on an Apple-silicon Mac
-
-1. Install Android Studio and the host tools listed under [Build and dependencies](#build-and-dependencies). Open this checkout in Android Studio and complete its setup wizard if prompted.
-2. Open **Tools → SDK Manager** and note the **Android SDK Location**. Under **SDK Platforms**, enable **Show Package Details** and select **Android SDK Platform 37** and an API 37 **ARM 64 v8a** system image. Under **SDK Tools**, select **Android SDK Platform-Tools**, **Android Emulator**, and **Android SDK Build-Tools 36.0.0** (enable **Show Package Details** to see versions). Click **Apply**, review the licenses, and wait for installation to finish.
-3. In a terminal at the repository root, set the SDK path for both Gradle and the device scripts. Use the path shown in SDK Manager if it differs from the default below. The last command should print the installed adb version.
-
-   ```sh
-   export ANDROID_HOME="$HOME/Library/Android/sdk"
-   "$ANDROID_HOME/platform-tools/adb" version
-   ```
-
-4. In **Tools → Device Manager**, create a **Pixel 10 Pro XL** virtual device with the API 37 ARM64 image. Set its AVD name to `Pixel_10_Pro_XL`. Start it, wait for the Android home screen, and unlock it. From the same terminal, run `"$ANDROID_HOME/platform-tools/adb" devices` and check that the emulator is listed with status `device`.
+- [Android emulator (Pixel API 37)](android-emulator/README.md)
+- [Physical Galaxy S23 over USB (API 33)](galaxy-s23/README.md)
 
 ### Run the study
 
-From the same terminal, run the command below. The script downloads the checksum-pinned macOS and Android llama.cpp binaries and model weights into the ignored workspace, starts independent inference processes and provisions a separate loopback Auth on port 25970. The Android client sees Auth at 10.0.2.2. The Mac office client uses an ephemeral adb forward to the broker listener. Each run selects the named AVD and uses its screen for fixture and approval actions. At the end it restores the protected debug applications with the office-study credentials.
+After completing the emulator setup, run this command from the repository root. The script downloads the checksum-pinned macOS and Android llama.cpp binaries and model weights into the ignored workspace, starts independent inference processes and provisions a separate loopback Auth on port 25970. The Android client sees Auth at 10.0.2.2. The Mac office client uses an ephemeral adb forward to the broker listener. Each run selects the named AVD and uses its screen for fixture and approval actions. At the end it restores the protected debug applications with the office-study credentials.
 
 ```sh
-./scripts/run-office-study.sh
+./android-emulator/run-office-study.sh
 ```
 
 The command creates a new directory under `.local/office/runs/`. A first argument can specify a new output directory. Source, APK and evidence digests, runtime pins and host placement are in the manifest. The approved office candidates are on April 12, 2027 UTC. The fixed invitation time is 11:00 UTC on that date. Instrumentation seeds two synthetic contacts under its fixture identity. The installed broker uses the API 37 picker and has no address-book permission.
