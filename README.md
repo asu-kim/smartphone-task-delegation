@@ -9,6 +9,21 @@ Open the repository root in Android Studio. Both deployments use the same Gradle
 - [Android emulator (Pixel API 37)](android-emulator/README.md)
 - [Physical Galaxy S23 over USB (API 33)](galaxy-s23/README.md)
 
+### Capture and verify Galaxy S23 evidence
+
+After USB setup, export the phone serial shown by `adb devices -l` and run the evidence script from the repository root.
+
+```sh
+export RESEARCH_USB_SERIAL="<your S23 serial>"
+./scripts/run-s23-evidence.sh
+```
+
+1. The script checks that adb reports the selected device as authorized and prints its model and Android API level.
+2. It requires a clean Git working tree, including no untracked files outside the ignore rules. Each run manifest records the Git revision and a digest of the measured source. The script also stops before capture if either destination archive already exists. This branch already includes both API 33 archives.
+3. It runs the office study (Table 2, Figure 3 and timing), followed by the paired study (Table 1, restart and protected-build trials). Each run gets a timestamped directory under `.local/office/runs/`.
+4. It regenerates both sets of results from the raw traces and compares them with the results saved during capture. A difference in either set or a nonempty `protected/errors.jsonl` stops the script before archiving.
+5. Once verification passes, it copies both runs into S23-specific evidence directories named for the detected API level. On API 33, the destinations are [office evidence](evidence/office-s23-api33/) and [paired evidence](evidence/paired-s23-api33/). The emulator archives are separate.
+
 ### Run the study
 
 After completing the emulator setup, run this command from the repository root. The script downloads the checksum-pinned macOS and Android llama.cpp binaries and model weights into the ignored workspace, starts independent inference processes and provisions a separate loopback Auth on port 25970. The Android client sees Auth at 10.0.2.2. The Mac office client uses an ephemeral adb forward to the broker listener. Each run selects the named AVD and uses its screen for fixture and approval actions. At the end it restores the protected debug applications with the office-study credentials.
