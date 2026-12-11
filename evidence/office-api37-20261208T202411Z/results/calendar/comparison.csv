@@ -1,0 +1,4 @@
+interface,trials,oracle_correct,distinct_payloads,different_pairs,same_answer_pairs,min_bytes,max_bytes
+Event rows,8,8,8,7,7,28,4988
+Free/busy,8,8,8,7,7,39,43
+Selected slot,8,8,4,0,7,15,16

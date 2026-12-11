@@ -1,0 +1,25 @@
+{
+  "git_head": "91e5b158fc99f4686dc84fabd6ab7afc1b5cca05",
+  "measurement_source_dirty": false,
+  "source_sha256": "b37062957cdd86d3fc833d98d15e4886fc452b756ff1845c247d9fdc380bde2c",
+  "variant": "protected debug",
+  "started_utc": "2026-12-08T22:06:54.067850+00:00",
+  "finished_utc": "2026-12-08T22:08:50.935037+00:00",
+  "device": {
+    "avd": "Pixel_10_Pro_XL",
+    "transport": "emulator",
+    "model": "sdk_gphone64_arm64",
+    "api": "37",
+    "abi": "arm64-v8a",
+    "fingerprint": "google/sdk_gphone64_arm64/emu64a:17/CE2A.260420.051.A2/16418371:user/release-keys"
+  },
+  "picker": "com.android.contactspicker",
+  "broker_apk_sha256": "d936f435e9a99aa0fbf3cd990f6858b3c13719292a919dce5b770e8c37da0408",
+  "reader_sha256": "d15786a106eb8741d746d163ff7f00ea9a76bb365c4f5e37bf3913a6ea6f2880",
+  "evidence_sha256": {
+    "auth.jsonl": "c521707dc58a2d6668ec733009f70cf53ccf1069afc3fe09bb71d1b891c8a249",
+    "database.jsonl": "5006d1e6674bf331e523fd15250d52554a1fb739703e34657f2dd432654ff8aa",
+    "edge.jsonl": "03654b571f498bd1b943e36cec706772ecc2af84fba8f41f77b4f06204d1b6c5",
+    "owner.jsonl": "83ebf2e5252efa8b296f708585e50567582cafb49748d707f99b0e708c262f9f"
+  }
+}

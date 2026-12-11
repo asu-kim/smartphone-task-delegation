@@ -1,0 +1,8 @@
+{"case":"protected-held-first_available","event":15,"task":"b5912f2c-f67f-423f-9cf8-a95301bbc80c","stage":"before","total":44,"drafts":[]}
+{"case":"protected-held-first_available","event":24,"task":"b5912f2c-f67f-423f-9cf8-a95301bbc80c","stage":"after","total":45,"drafts":[{"email":"mira.finch@example.invalid","instant":"2027-04-12T11:00:00Z"}]}
+{"case":"protected-held-prepare_invitation","event":40,"task":"f7d26270-50ae-41ae-8d20-9b7ac89d921a","stage":"before","total":45,"drafts":[]}
+{"case":"protected-held-prepare_invitation","event":49,"task":"f7d26270-50ae-41ae-8d20-9b7ac89d921a","stage":"after","total":45,"drafts":[]}
+{"case":"protected-reconnect-first_available","event":65,"task":"a4ad3261-145a-4aab-bdfd-01a64590131e","stage":"before","total":45,"drafts":[]}
+{"case":"protected-reconnect-first_available","event":78,"task":"a4ad3261-145a-4aab-bdfd-01a64590131e","stage":"after","total":46,"drafts":[{"email":"mira.finch@example.invalid","instant":"2027-04-12T11:00:00Z"}]}
+{"case":"protected-reconnect-prepare_invitation","event":94,"task":"6cf711b0-d62a-43e7-bdc4-c2162f7dded5","stage":"before","total":46,"drafts":[]}
+{"case":"protected-reconnect-prepare_invitation","event":107,"task":"6cf711b0-d62a-43e7-bdc4-c2162f7dded5","stage":"after","total":46,"drafts":[]}

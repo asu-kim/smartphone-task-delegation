@@ -1,0 +1,40 @@
+{"case":"protected-held-first_available","event":1,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-held-first_available","event":2,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-held-first_available","event":3,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-held-first_available","event":4,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-first_available","event":5,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-held-first_available","event":6,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-held-first_available","event":7,"package":"com.android.contactspicker","control":"Mira Finch"}
+{"case":"protected-held-first_available","event":8,"package":"com.android.contactspicker","control":"Done"}
+{"case":"protected-held-first_available","event":9,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-first_available","event":17,"package":"org.example.calendar.assistant","control":"Cancel first_available cfbe79d5","canceled":"cfbe79d5-b774-43cc-8c04-dac954be9758"}
+{"case":"protected-held-prepare_invitation","event":26,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-held-prepare_invitation","event":27,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-held-prepare_invitation","event":28,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-held-prepare_invitation","event":29,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-prepare_invitation","event":30,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-held-prepare_invitation","event":31,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-held-prepare_invitation","event":32,"package":"com.android.contactspicker","control":"Mira Finch"}
+{"case":"protected-held-prepare_invitation","event":33,"package":"com.android.contactspicker","control":"Done"}
+{"case":"protected-held-prepare_invitation","event":34,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-held-prepare_invitation","event":42,"package":"org.example.calendar.assistant","control":"Cancel prepare_invitation f7d26270","canceled":"f7d26270-50ae-41ae-8d20-9b7ac89d921a"}
+{"case":"protected-reconnect-first_available","event":51,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-reconnect-first_available","event":52,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-reconnect-first_available","event":53,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-reconnect-first_available","event":54,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-first_available","event":55,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-reconnect-first_available","event":56,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-reconnect-first_available","event":57,"package":"com.android.contactspicker","control":"Mira Finch"}
+{"case":"protected-reconnect-first_available","event":58,"package":"com.android.contactspicker","control":"Done"}
+{"case":"protected-reconnect-first_available","event":59,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-first_available","event":67,"package":"org.example.calendar.assistant","control":"Cancel first_available e4df8e58","canceled":"e4df8e58-35b1-4835-8463-643c8ade9f6a"}
+{"case":"protected-reconnect-prepare_invitation","event":80,"package":"org.example.calendar.broker","control":"Prepare office calendar"}
+{"case":"protected-reconnect-prepare_invitation","event":81,"package":"org.example.calendar.broker","control":"Open scheduling assistant"}
+{"case":"protected-reconnect-prepare_invitation","event":82,"package":"org.example.calendar.assistant","control":"Review office scheduling"}
+{"case":"protected-reconnect-prepare_invitation","event":83,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-prepare_invitation","event":84,"package":"org.example.calendar.assistant","control":"Review office invitation"}
+{"case":"protected-reconnect-prepare_invitation","event":85,"package":"org.example.calendar.broker","control":"Choose contact email"}
+{"case":"protected-reconnect-prepare_invitation","event":86,"package":"com.android.contactspicker","control":"Mira Finch"}
+{"case":"protected-reconnect-prepare_invitation","event":87,"package":"com.android.contactspicker","control":"Done"}
+{"case":"protected-reconnect-prepare_invitation","event":88,"package":"org.example.calendar.broker","control":"Approve one use"}
+{"case":"protected-reconnect-prepare_invitation","event":96,"package":"org.example.calendar.assistant","control":"Cancel prepare_invitation 6cf711b0","canceled":"6cf711b0-d62a-43e7-bdc4-c2162f7dded5"}

@@ -1,0 +1,20 @@
+{"case":"protected-held-first_available","event":11,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"protected-held-first_available","event":12,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"protected-held-first_available","event":13,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"protected-held-first_available","event":25,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"protected-held-prepare_invitation","event":36,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"protected-held-prepare_invitation","event":37,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"protected-held-prepare_invitation","event":38,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"protected-held-prepare_invitation","event":50,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"protected-reconnect-first_available","event":61,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"protected-reconnect-first_available","event":62,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"protected-reconnect-first_available","event":63,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"protected-reconnect-first_available","event":72,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"protected-reconnect-first_available","event":73,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"protected-reconnect-first_available","event":79,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
+{"case":"protected-reconnect-prepare_invitation","event":90,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationGrant"}
+{"case":"protected-reconnect-prepare_invitation","event":91,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"protected-reconnect-prepare_invitation","event":92,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"protected-reconnect-prepare_invitation","event":101,"request":"fresh key","peer":"cal.office","decision":"issued"}
+{"case":"protected-reconnect-prepare_invitation","event":102,"request":"key lookup","peer":"cal.broker","decision":"issued"}
+{"case":"protected-reconnect-prepare_invitation","event":108,"request":"policy","subject":"Office","target":"Schedule","decision":"DelegationRevoke"}
